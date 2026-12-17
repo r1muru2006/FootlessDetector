@@ -5,6 +5,7 @@ B03_benign_app,benign,jsonl,datasets/telemetry/B03_benign_app.jsonl,normal-app,n
 B04_loader_noise,benign,jsonl,datasets/telemetry/B04_loader_noise.jsonl,resolver-only,none,loader resolves APIs but never opens a target
 B05_jit_rwx,benign,jsonl,datasets/telemetry/B05_jit_rwx.jsonl,jit-rwx,none,single same-process RWX region with no injection chain
 B06_weak_query,benign,jsonl,datasets/telemetry/B06_weak_query.jsonl,weak-access,none,cross-process query-only access
+B07_disjoint_pairs,benign,jsonl,datasets/telemetry/B07_disjoint_pairs.jsonl,weak-cross-process-pairs,none,two simulated source-target pairs with query-only opens and no memory or thread chain
 P01_crt,malicious,jsonl,datasets/telemetry/P01_crt.jsonl,create-remote-thread,yes,remote thread starts LoadLibraryW in the target
 P02_nt,malicious,jsonl,datasets/telemetry/P02_nt.jsonl,nt-create-thread-ex,yes,NtCreateThreadEx replaces CreateRemoteThread
 P03_stub,malicious,jsonl,datasets/telemetry/P03_stub.jsonl,rwx-transition-stub,yes,private RW buffer written then protected RX
@@ -13,6 +14,7 @@ P05_section,malicious,jsonl,datasets/telemetry/P05_section.jsonl,section-mapping
 P06_quiet_stub,malicious,jsonl,datasets/telemetry/P06_quiet_stub.jsonl,string-hidden,yes,API labels redacted in telemetry
 P07_nt_image,malicious,jsonl,datasets/telemetry/P07_nt_image.jsonl,existing-image-start,yes,thread starts at an address inside the target image
 P08_sysmon_mixed,malicious,jsonl,datasets/telemetry/P08_sysmon_mixed.jsonl,sysmon-correlation,yes,Sysmon EventID 10/8 plus benign noise
+P09_nt_other_ids,malicious,jsonl,datasets/telemetry/P09_nt_other_ids.jsonl,nt-create-thread-ex-alt-ids,yes,NtCreateThreadEx replay with alternate source and target identifiers
 S01_loader,malicious,pe,datasets/pe/footless_loader.exe,api-hashing,not-applicable,baseline FNV resolver build
 S02_loader_seeded,malicious,pe,datasets/pe/footless_loader_seeded.exe,api-hashing,not-applicable,rotate/xor/add resolver variant
 S03_loader_module_api,malicious,pe,datasets/pe/footless_loader_module_api.exe,api-hashing,not-applicable,module:api hash and different key order
@@ -21,3 +23,4 @@ S05_loader_seed_alt,malicious,pe,datasets/pe/footless_loader_seed_alt.exe,api-ha
 S06_benign_app,benign,pe,datasets/pe/benign_app.exe,benign-control,not-applicable,ordinary imports and local memory only
 S07_target,benign,pe,datasets/pe/footless_target.exe,benign-control,not-applicable,sleeping lab target with no resolver
 S08_marker_dll,benign,pe,datasets/pe/footless_marker.dll,benign-control,not-applicable,non-injecting marker DLL
+S09_checksum_benign,benign,pe,datasets/pe/benign_checksum.exe,benign-checksum-control,not-applicable,text-file FNV-1a checksum loop with static imports only

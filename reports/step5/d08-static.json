@@ -1,0 +1,356 @@
+{
+  "generated_utc": "2026-12-17T12:21:03Z",
+  "manifest": "datasets/step4-manifests/d08-static.csv",
+  "manifest_sha256": "5e8338a949afaf011d7046c90cfbf6e189ca458f1d17b5d15cfbb504da5754a3",
+  "detector_commit": "46c104d",
+  "detector_working_tree": "dirty",
+  "threshold": 6,
+  "window_seconds": 10.0,
+  "layers": null,
+  "include_partial": false,
+  "metrics": {
+    "total": 6,
+    "evaluated": 6,
+    "excluded": 0,
+    "evaluated_fraction": 1.0,
+    "tp": 3,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "excluded_by_reason": {},
+    "latency_ms_p50": 13.587,
+    "latency_ms_p95": 23.11,
+    "latency_ms_max": 23.11
+  },
+  "by_format": {
+    "pe": {
+      "total": 6,
+      "evaluated": 6,
+      "excluded": 0,
+      "evaluated_fraction": 1.0,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {},
+      "latency_ms_p50": 13.587,
+      "latency_ms_p95": 23.11,
+      "latency_ms_max": 23.11
+    }
+  },
+  "by_source": {
+    "pe": {
+      "total": 6,
+      "evaluated": 6,
+      "excluded": 0,
+      "evaluated_fraction": 1.0,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {},
+      "latency_ms_p50": 13.587,
+      "latency_ms_p95": 23.11,
+      "latency_ms_max": 23.11
+    }
+  },
+  "by_source_kind": {
+    "pe_artifact": {
+      "total": 6,
+      "evaluated": 6,
+      "excluded": 0,
+      "evaluated_fraction": 1.0,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {},
+      "latency_ms_p50": 13.587,
+      "latency_ms_p95": 23.11,
+      "latency_ms_max": 23.11
+    }
+  },
+  "by_topic": {
+    "D08": {
+      "total": 6,
+      "evaluated": 6,
+      "excluded": 0,
+      "evaluated_fraction": 1.0,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {},
+      "latency_ms_p50": 13.587,
+      "latency_ms_p95": 23.11,
+      "latency_ms_max": 23.11
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "D08-B01",
+      "run_id": "",
+      "source_kind": "pe_artifact",
+      "topic": "D08",
+      "label": "benign",
+      "format": "pe",
+      "path": "../FootlessLoader/dist/benign_app.exe",
+      "technique": "static-api-hashing",
+      "expected_marker": "",
+      "controlled_change": "benign_app.exe",
+      "metadata": "",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": false,
+      "predicted_alert": false,
+      "observed_verdict": "no_alert",
+      "verdict": "clean",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 0,
+      "run_ids": [],
+      "evidence_count": 0,
+      "detectors": [],
+      "layers": [],
+      "sources": [
+        "pe"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 10.47,
+      "evidence_ids": []
+    },
+    {
+      "scenario_id": "D08-B02",
+      "run_id": "",
+      "source_kind": "pe_artifact",
+      "topic": "D08",
+      "label": "benign",
+      "format": "pe",
+      "path": "../FootlessLoader/InjectionLab/bin/NT230_target.exe",
+      "technique": "static-api-hashing",
+      "expected_marker": "",
+      "controlled_change": "NT230_target.exe",
+      "metadata": "",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": false,
+      "predicted_alert": false,
+      "observed_verdict": "no_alert",
+      "verdict": "clean",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 0,
+      "run_ids": [],
+      "evidence_count": 0,
+      "detectors": [],
+      "layers": [],
+      "sources": [
+        "pe"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 14.56,
+      "evidence_ids": []
+    },
+    {
+      "scenario_id": "D08-B03",
+      "run_id": "",
+      "source_kind": "pe_artifact",
+      "topic": "D08",
+      "label": "benign",
+      "format": "pe",
+      "path": "../FootlessLoader/dist/benign_checksum.exe",
+      "technique": "static-api-hashing",
+      "expected_marker": "",
+      "controlled_change": "benign_checksum.exe",
+      "metadata": "",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": false,
+      "predicted_alert": false,
+      "observed_verdict": "no_alert",
+      "verdict": "suspicious",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 4,
+      "run_ids": [],
+      "evidence_count": 2,
+      "detectors": [
+        "hash_loop",
+        "import_anomaly"
+      ],
+      "layers": [
+        "static",
+        "static_pe"
+      ],
+      "sources": [
+        "pe"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 9.174,
+      "evidence_ids": [
+        "ev-pe-hash-loop-benign_checksum.exe",
+        "ev-pe-import-gap-benign_checksum.exe"
+      ]
+    },
+    {
+      "scenario_id": "D08-P01",
+      "run_id": "",
+      "source_kind": "pe_artifact",
+      "topic": "D08",
+      "label": "poc",
+      "format": "pe",
+      "path": "../FootlessLoader/dist/footless_loader.exe",
+      "technique": "static-api-hashing",
+      "expected_marker": "",
+      "controlled_change": "footless_loader.exe",
+      "metadata": "",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": true,
+      "predicted_alert": true,
+      "observed_verdict": "alert",
+      "verdict": "alert",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 7,
+      "run_ids": [],
+      "evidence_count": 3,
+      "detectors": [
+        "dynamic_resolve",
+        "hash_loop",
+        "import_anomaly"
+      ],
+      "layers": [
+        "static",
+        "static_pe"
+      ],
+      "sources": [
+        "pe"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 23.11,
+      "evidence_ids": [
+        "ev-pe-hash-loop-footless_loader.exe",
+        "ev-pe-dynamic-resolve-footless_loader.exe",
+        "ev-pe-import-gap-footless_loader.exe"
+      ]
+    },
+    {
+      "scenario_id": "D08-P02",
+      "run_id": "",
+      "source_kind": "pe_artifact",
+      "topic": "D08",
+      "label": "poc",
+      "format": "pe",
+      "path": "../FootlessLoader/dist/footless_loader_seeded.exe",
+      "technique": "static-api-hashing",
+      "expected_marker": "",
+      "controlled_change": "footless_loader_seeded.exe",
+      "metadata": "",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": true,
+      "predicted_alert": true,
+      "observed_verdict": "alert",
+      "verdict": "alert",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 7,
+      "run_ids": [],
+      "evidence_count": 3,
+      "detectors": [
+        "dynamic_resolve",
+        "hash_loop",
+        "import_anomaly"
+      ],
+      "layers": [
+        "static",
+        "static_pe"
+      ],
+      "sources": [
+        "pe"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 13.587,
+      "evidence_ids": [
+        "ev-pe-hash-loop-footless_loader_seeded.exe",
+        "ev-pe-dynamic-resolve-footless_loader_seeded.exe",
+        "ev-pe-import-gap-footless_loader_seeded.exe"
+      ]
+    },
+    {
+      "scenario_id": "D08-P03",
+      "run_id": "",
+      "source_kind": "pe_artifact",
+      "topic": "D08",
+      "label": "poc",
+      "format": "pe",
+      "path": "../FootlessLoader/dist/footless_loader_module_api.exe",
+      "technique": "static-api-hashing",
+      "expected_marker": "",
+      "controlled_change": "footless_loader_module_api.exe",
+      "metadata": "",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": true,
+      "predicted_alert": true,
+      "observed_verdict": "alert",
+      "verdict": "alert",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 7,
+      "run_ids": [],
+      "evidence_count": 3,
+      "detectors": [
+        "dynamic_resolve",
+        "hash_loop",
+        "import_anomaly"
+      ],
+      "layers": [
+        "static",
+        "static_pe"
+      ],
+      "sources": [
+        "pe"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 16.848,
+      "evidence_ids": [
+        "ev-pe-hash-loop-footless_loader_module_api.exe",
+        "ev-pe-dynamic-resolve-footless_loader_module_api.exe",
+        "ev-pe-import-gap-footless_loader_module_api.exe"
+      ]
+    }
+  ]
+}

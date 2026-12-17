@@ -1,0 +1,17 @@
+scenario_id,run_id,label,format,path,metadata,topic,source_kind,technique,controlled_change
+B01_target_only,,benign,jsonl,datasets/telemetry/B01_target_only.jsonl,,D09,synthetic_replay,target-only,no injector and no cross-process operation
+B02_self_dll,,benign,jsonl,datasets/telemetry/B02_self_dll.jsonl,,D09,synthetic_replay,self-load,target loads its own marker DLL
+B03_benign_app,,benign,jsonl,datasets/telemetry/B03_benign_app.jsonl,,D09,synthetic_replay,normal-app,ordinary local memory and self open
+B04_loader_noise,,benign,jsonl,datasets/telemetry/B04_loader_noise.jsonl,,D09,synthetic_replay,resolver-only,loader resolves APIs but never opens a target
+B05_jit_rwx,,benign,jsonl,datasets/telemetry/B05_jit_rwx.jsonl,,D09,synthetic_replay,jit-rwx,single same-process RWX region with no injection chain
+B06_weak_query,,benign,jsonl,datasets/telemetry/B06_weak_query.jsonl,,D09,synthetic_replay,weak-access,cross-process query-only access
+B07_disjoint_pairs,,benign,jsonl,datasets/telemetry/B07_disjoint_pairs.jsonl,,D09,synthetic_replay,weak-cross-process-pairs,two simulated source-target pairs with query-only opens and no memory or thread chain
+P01_crt,,malicious,jsonl,datasets/telemetry/P01_crt.jsonl,,D09,synthetic_replay,create-remote-thread,remote thread starts LoadLibraryW in the target
+P02_nt,,malicious,jsonl,datasets/telemetry/P02_nt.jsonl,,D09,synthetic_replay,nt-create-thread-ex,NtCreateThreadEx replaces CreateRemoteThread
+P03_stub,,malicious,jsonl,datasets/telemetry/P03_stub.jsonl,,D09,synthetic_replay,rwx-transition-stub,private RW buffer written then protected RX
+P04_apc,,malicious,jsonl,datasets/telemetry/P04_apc.jsonl,,D09,synthetic_replay,apc-queue,queue on an existing alertable thread
+P05_section,,malicious,jsonl,datasets/telemetry/P05_section.jsonl,,D09,synthetic_replay,section-mapping,pagefile section mapped into the target as RX
+P06_quiet_stub,,malicious,jsonl,datasets/telemetry/P06_quiet_stub.jsonl,,D09,synthetic_replay,string-hidden,API labels redacted in telemetry
+P07_nt_image,,malicious,jsonl,datasets/telemetry/P07_nt_image.jsonl,,D09,synthetic_replay,existing-image-start,thread starts at an address inside the target image
+P08_sysmon_mixed,,malicious,jsonl,datasets/telemetry/P08_sysmon_mixed.jsonl,,D09,synthetic_replay,sysmon-correlation,Sysmon EventID 10/8 plus benign noise
+P09_nt_other_ids,,malicious,jsonl,datasets/telemetry/P09_nt_other_ids.jsonl,,D09,synthetic_replay,nt-create-thread-ex-alt-ids,NtCreateThreadEx replay with alternate source and target identifiers

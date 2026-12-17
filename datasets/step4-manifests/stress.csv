@@ -1,0 +1,5 @@
+scenario_id,run_id,label,format,path,metadata,topic,source_kind,technique,controlled_change
+X01_debugger_like,,benign,jsonl,datasets/telemetry/X01_debugger_like.jsonl,,stress,synthetic_replay,authorized-debugger,debugger performs the same open/write/thread chain as the PoC
+X02_benign_installer,,benign,jsonl,datasets/telemetry/X02_benign_installer.jsonl,,stress,synthetic_replay,installer,weak query and same-process image load
+X03_injectionlab_injector,,malicious,pe,datasets/pe/NT230_injector.exe,,stress,pe_artifact,classic-win32-injector,statically imported Win32 injection APIs with no hash resolver
+X04_injectionlab_runtime,,malicious,jsonl,datasets/telemetry/X04_injectionlab_runtime.jsonl,,stress,synthetic_replay,classic-win32-injector,same injector observed through runtime telemetry

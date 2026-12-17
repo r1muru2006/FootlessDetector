@@ -1,0 +1,3641 @@
+{
+  "generated_utc": "2026-12-17T12:21:03Z",
+  "manifest": "datasets/step4-manifests/d09-vm.csv",
+  "manifest_sha256": "9957148ad356681b820c56a3fb8332587c5aae639065c40305fd3d9438fdb079",
+  "threshold": 6,
+  "detector_version": {
+    "commit": "46c104d",
+    "working_tree": "dirty"
+  },
+  "window_seconds": 10.0,
+  "include_partial": false,
+  "configurations": {
+    "full": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 5,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 1.784,
+        "latency_ms_p95": 3.354,
+        "latency_ms_max": 3.354
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.784,
+          "latency_ms_p95": 3.354,
+          "latency_ms_max": 3.354
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.784,
+          "latency_ms_p95": 3.354,
+          "latency_ms_max": 3.354
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 0.974,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4160",
+            "ev-source-target-1936-4160",
+            "ev-access-1936-4160",
+            "ev-api-chain-OpenProcess-5036-4160",
+            "ev-source-target-5036-4160",
+            "ev-access-5036-4160",
+            "ev-api-chain-OpenProcess-508-4160",
+            "ev-source-target-508-4160",
+            "ev-access-508-4160",
+            "ev-api-chain-LoadLibrary-4160-4160",
+            "ev-api-chain-OpenProcess-4128-4160",
+            "ev-source-target-4128-4160",
+            "ev-access-4128-4160",
+            "ev-api-chain-OpenProcess-496-4160",
+            "ev-source-target-496-4160",
+            "ev-api-chain-OpenProcess-1148-4160",
+            "ev-source-target-1148-4160"
+          ]
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.08,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-2176",
+            "ev-source-target-1936-2176",
+            "ev-access-1936-2176",
+            "ev-api-chain-OpenProcess-5048-2176",
+            "ev-source-target-5048-2176",
+            "ev-access-5048-2176",
+            "ev-api-chain-OpenProcess-508-2176",
+            "ev-source-target-508-2176",
+            "ev-access-508-2176",
+            "ev-api-chain-LoadLibrary-2176-2176",
+            "ev-api-chain-OpenProcess-4240-2176",
+            "ev-source-target-4240-2176",
+            "ev-access-4240-2176",
+            "ev-api-chain-OpenProcess-1148-2176",
+            "ev-source-target-1148-2176",
+            "ev-api-chain-OpenProcess-496-2176",
+            "ev-source-target-496-2176"
+          ]
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 15,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 2.166,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4300",
+            "ev-source-target-1936-4300",
+            "ev-access-1936-4300",
+            "ev-api-chain-OpenProcess-5080-4300",
+            "ev-source-target-5080-4300",
+            "ev-access-5080-4300",
+            "ev-api-chain-OpenProcess-508-4300",
+            "ev-source-target-508-4300",
+            "ev-access-508-4300",
+            "ev-api-chain-LoadLibrary-4300-4300",
+            "ev-api-chain-OpenProcess-3952-4300",
+            "ev-source-target-3952-4300",
+            "ev-access-3952-4300",
+            "ev-api-chain-OpenProcess-1148-4300",
+            "ev-source-target-1148-4300"
+          ]
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.784,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-968",
+            "ev-source-target-1936-968",
+            "ev-access-1936-968",
+            "ev-api-chain-OpenProcess-5084-968",
+            "ev-source-target-5084-968",
+            "ev-access-5084-968",
+            "ev-api-chain-OpenProcess-508-968",
+            "ev-source-target-508-968",
+            "ev-access-508-968",
+            "ev-api-chain-LoadLibrary-968-968",
+            "ev-api-chain-OpenProcess-2944-968",
+            "ev-source-target-2944-968",
+            "ev-access-2944-968",
+            "ev-api-chain-LoadLibrary-4248-4248",
+            "ev-api-chain-OpenProcess-4248-968",
+            "ev-source-target-4248-968",
+            "ev-access-4248-968",
+            "ev-api-chain-CreateRemoteThread-4248-968",
+            "ev-remote-thread-4248-968",
+            "ev-api-chain-OpenProcess-1148-968",
+            "ev-source-target-1148-968",
+            "ev-api-chain-OpenProcess-496-968",
+            "ev-source-target-496-968"
+          ]
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.716,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-904",
+            "ev-source-target-1936-904",
+            "ev-access-1936-904",
+            "ev-api-chain-OpenProcess-5084-904",
+            "ev-source-target-5084-904",
+            "ev-access-5084-904",
+            "ev-api-chain-OpenProcess-508-904",
+            "ev-source-target-508-904",
+            "ev-access-508-904",
+            "ev-api-chain-LoadLibrary-904-904",
+            "ev-api-chain-OpenProcess-356-904",
+            "ev-source-target-356-904",
+            "ev-access-356-904",
+            "ev-api-chain-LoadLibrary-3960-3960",
+            "ev-api-chain-OpenProcess-3960-904",
+            "ev-source-target-3960-904",
+            "ev-access-3960-904",
+            "ev-api-chain-CreateRemoteThread-3960-904",
+            "ev-remote-thread-3960-904",
+            "ev-api-chain-OpenProcess-1148-904",
+            "ev-source-target-1148-904",
+            "ev-api-chain-OpenProcess-496-904",
+            "ev-source-target-496-904"
+          ]
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 3.354,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3844",
+            "ev-source-target-1936-3844",
+            "ev-access-1936-3844",
+            "ev-api-chain-OpenProcess-5084-3844",
+            "ev-source-target-5084-3844",
+            "ev-access-5084-3844",
+            "ev-api-chain-OpenProcess-508-3844",
+            "ev-source-target-508-3844",
+            "ev-access-508-3844",
+            "ev-api-chain-LoadLibrary-3844-3844",
+            "ev-api-chain-OpenProcess-904-3844",
+            "ev-source-target-904-3844",
+            "ev-access-904-3844",
+            "ev-api-chain-LoadLibrary-4120-4120",
+            "ev-api-chain-OpenProcess-4120-3844",
+            "ev-source-target-4120-3844",
+            "ev-access-4120-3844",
+            "ev-api-chain-CreateRemoteThread-4120-3844",
+            "ev-remote-thread-4120-3844",
+            "ev-api-chain-OpenProcess-1148-3844",
+            "ev-source-target-1148-3844",
+            "ev-api-chain-OpenProcess-496-3844",
+            "ev-source-target-496-3844"
+          ]
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.468,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3952",
+            "ev-source-target-1936-3952",
+            "ev-access-1936-3952",
+            "ev-api-chain-OpenProcess-5084-3952",
+            "ev-source-target-5084-3952",
+            "ev-access-5084-3952",
+            "ev-api-chain-OpenProcess-508-3952",
+            "ev-source-target-508-3952",
+            "ev-access-508-3952",
+            "ev-api-chain-LoadLibrary-3952-3952",
+            "ev-api-chain-OpenProcess-560-3952",
+            "ev-source-target-560-3952",
+            "ev-access-560-3952",
+            "ev-api-chain-OpenProcess-4196-3952",
+            "ev-source-target-4196-3952",
+            "ev-access-4196-3952",
+            "ev-api-chain-CreateRemoteThread-4196-3952",
+            "ev-remote-thread-4196-3952",
+            "ev-api-chain-OpenProcess-1148-3952",
+            "ev-source-target-1148-3952"
+          ]
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.032,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4292",
+            "ev-source-target-1936-4292",
+            "ev-access-1936-4292",
+            "ev-api-chain-OpenProcess-5080-4292",
+            "ev-source-target-5080-4292",
+            "ev-access-5080-4292",
+            "ev-api-chain-OpenProcess-508-4292",
+            "ev-source-target-508-4292",
+            "ev-access-508-4292",
+            "ev-api-chain-LoadLibrary-4292-4292",
+            "ev-api-chain-OpenProcess-3844-4292",
+            "ev-source-target-3844-4292",
+            "ev-access-3844-4292",
+            "ev-api-chain-OpenProcess-4108-4292",
+            "ev-source-target-4108-4292",
+            "ev-access-4108-4292",
+            "ev-api-chain-CreateRemoteThread-4108-4292",
+            "ev-remote-thread-4108-4292",
+            "ev-api-chain-OpenProcess-1148-4292",
+            "ev-source-target-1148-4292"
+          ]
+        }
+      ]
+    },
+    "static-only": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.375,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 1.231,
+        "latency_ms_p95": 2.428,
+        "latency_ms_max": 2.428
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.375,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.231,
+          "latency_ms_p95": 2.428,
+          "latency_ms_max": 2.428
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.375,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.231,
+          "latency_ms_p95": 2.428,
+          "latency_ms_max": 2.428
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 0.936,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.092,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 1.205,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.825,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.401,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.231,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.428,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.991,
+          "evidence_ids": []
+        }
+      ]
+    },
+    "runtime-only": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 5,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 1.305,
+        "latency_ms_p95": 3.589,
+        "latency_ms_max": 3.589
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.305,
+          "latency_ms_p95": 3.589,
+          "latency_ms_max": 3.589
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.305,
+          "latency_ms_p95": 3.589,
+          "latency_ms_max": 3.589
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.305,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4160",
+            "ev-source-target-1936-4160",
+            "ev-access-1936-4160",
+            "ev-api-chain-OpenProcess-5036-4160",
+            "ev-source-target-5036-4160",
+            "ev-access-5036-4160",
+            "ev-api-chain-OpenProcess-508-4160",
+            "ev-source-target-508-4160",
+            "ev-access-508-4160",
+            "ev-api-chain-LoadLibrary-4160-4160",
+            "ev-api-chain-OpenProcess-4128-4160",
+            "ev-source-target-4128-4160",
+            "ev-access-4128-4160",
+            "ev-api-chain-OpenProcess-496-4160",
+            "ev-source-target-496-4160",
+            "ev-api-chain-OpenProcess-1148-4160",
+            "ev-source-target-1148-4160"
+          ]
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.918,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-2176",
+            "ev-source-target-1936-2176",
+            "ev-access-1936-2176",
+            "ev-api-chain-OpenProcess-5048-2176",
+            "ev-source-target-5048-2176",
+            "ev-access-5048-2176",
+            "ev-api-chain-OpenProcess-508-2176",
+            "ev-source-target-508-2176",
+            "ev-access-508-2176",
+            "ev-api-chain-LoadLibrary-2176-2176",
+            "ev-api-chain-OpenProcess-4240-2176",
+            "ev-source-target-4240-2176",
+            "ev-access-4240-2176",
+            "ev-api-chain-OpenProcess-1148-2176",
+            "ev-source-target-1148-2176",
+            "ev-api-chain-OpenProcess-496-2176",
+            "ev-source-target-496-2176"
+          ]
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 15,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 3.589,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4300",
+            "ev-source-target-1936-4300",
+            "ev-access-1936-4300",
+            "ev-api-chain-OpenProcess-5080-4300",
+            "ev-source-target-5080-4300",
+            "ev-access-5080-4300",
+            "ev-api-chain-OpenProcess-508-4300",
+            "ev-source-target-508-4300",
+            "ev-access-508-4300",
+            "ev-api-chain-LoadLibrary-4300-4300",
+            "ev-api-chain-OpenProcess-3952-4300",
+            "ev-source-target-3952-4300",
+            "ev-access-3952-4300",
+            "ev-api-chain-OpenProcess-1148-4300",
+            "ev-source-target-1148-4300"
+          ]
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.762,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-968",
+            "ev-source-target-1936-968",
+            "ev-access-1936-968",
+            "ev-api-chain-OpenProcess-5084-968",
+            "ev-source-target-5084-968",
+            "ev-access-5084-968",
+            "ev-api-chain-OpenProcess-508-968",
+            "ev-source-target-508-968",
+            "ev-access-508-968",
+            "ev-api-chain-LoadLibrary-968-968",
+            "ev-api-chain-OpenProcess-2944-968",
+            "ev-source-target-2944-968",
+            "ev-access-2944-968",
+            "ev-api-chain-LoadLibrary-4248-4248",
+            "ev-api-chain-OpenProcess-4248-968",
+            "ev-source-target-4248-968",
+            "ev-access-4248-968",
+            "ev-api-chain-CreateRemoteThread-4248-968",
+            "ev-remote-thread-4248-968",
+            "ev-api-chain-OpenProcess-1148-968",
+            "ev-source-target-1148-968",
+            "ev-api-chain-OpenProcess-496-968",
+            "ev-source-target-496-968"
+          ]
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.231,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-904",
+            "ev-source-target-1936-904",
+            "ev-access-1936-904",
+            "ev-api-chain-OpenProcess-5084-904",
+            "ev-source-target-5084-904",
+            "ev-access-5084-904",
+            "ev-api-chain-OpenProcess-508-904",
+            "ev-source-target-508-904",
+            "ev-access-508-904",
+            "ev-api-chain-LoadLibrary-904-904",
+            "ev-api-chain-OpenProcess-356-904",
+            "ev-source-target-356-904",
+            "ev-access-356-904",
+            "ev-api-chain-LoadLibrary-3960-3960",
+            "ev-api-chain-OpenProcess-3960-904",
+            "ev-source-target-3960-904",
+            "ev-access-3960-904",
+            "ev-api-chain-CreateRemoteThread-3960-904",
+            "ev-remote-thread-3960-904",
+            "ev-api-chain-OpenProcess-1148-904",
+            "ev-source-target-1148-904",
+            "ev-api-chain-OpenProcess-496-904",
+            "ev-source-target-496-904"
+          ]
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.205,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3844",
+            "ev-source-target-1936-3844",
+            "ev-access-1936-3844",
+            "ev-api-chain-OpenProcess-5084-3844",
+            "ev-source-target-5084-3844",
+            "ev-access-5084-3844",
+            "ev-api-chain-OpenProcess-508-3844",
+            "ev-source-target-508-3844",
+            "ev-access-508-3844",
+            "ev-api-chain-LoadLibrary-3844-3844",
+            "ev-api-chain-OpenProcess-904-3844",
+            "ev-source-target-904-3844",
+            "ev-access-904-3844",
+            "ev-api-chain-LoadLibrary-4120-4120",
+            "ev-api-chain-OpenProcess-4120-3844",
+            "ev-source-target-4120-3844",
+            "ev-access-4120-3844",
+            "ev-api-chain-CreateRemoteThread-4120-3844",
+            "ev-remote-thread-4120-3844",
+            "ev-api-chain-OpenProcess-1148-3844",
+            "ev-source-target-1148-3844",
+            "ev-api-chain-OpenProcess-496-3844",
+            "ev-source-target-496-3844"
+          ]
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.453,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3952",
+            "ev-source-target-1936-3952",
+            "ev-access-1936-3952",
+            "ev-api-chain-OpenProcess-5084-3952",
+            "ev-source-target-5084-3952",
+            "ev-access-5084-3952",
+            "ev-api-chain-OpenProcess-508-3952",
+            "ev-source-target-508-3952",
+            "ev-access-508-3952",
+            "ev-api-chain-LoadLibrary-3952-3952",
+            "ev-api-chain-OpenProcess-560-3952",
+            "ev-source-target-560-3952",
+            "ev-access-560-3952",
+            "ev-api-chain-OpenProcess-4196-3952",
+            "ev-source-target-4196-3952",
+            "ev-access-4196-3952",
+            "ev-api-chain-CreateRemoteThread-4196-3952",
+            "ev-remote-thread-4196-3952",
+            "ev-api-chain-OpenProcess-1148-3952",
+            "ev-source-target-1148-3952"
+          ]
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.297,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4292",
+            "ev-source-target-1936-4292",
+            "ev-access-1936-4292",
+            "ev-api-chain-OpenProcess-5080-4292",
+            "ev-source-target-5080-4292",
+            "ev-access-5080-4292",
+            "ev-api-chain-OpenProcess-508-4292",
+            "ev-source-target-508-4292",
+            "ev-access-508-4292",
+            "ev-api-chain-LoadLibrary-4292-4292",
+            "ev-api-chain-OpenProcess-3844-4292",
+            "ev-source-target-3844-4292",
+            "ev-access-3844-4292",
+            "ev-api-chain-OpenProcess-4108-4292",
+            "ev-source-target-4108-4292",
+            "ev-access-4108-4292",
+            "ev-api-chain-CreateRemoteThread-4108-4292",
+            "ev-remote-thread-4108-4292",
+            "ev-api-chain-OpenProcess-1148-4292",
+            "ev-source-target-1148-4292"
+          ]
+        }
+      ]
+    },
+    "no-graph": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 5,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 3.044,
+        "latency_ms_p95": 3.705,
+        "latency_ms_max": 3.705
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 3.044,
+          "latency_ms_p95": 3.705,
+          "latency_ms_max": 3.705
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 3.044,
+          "latency_ms_p95": 3.705,
+          "latency_ms_max": 3.705
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.428,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4160",
+            "ev-source-target-1936-4160",
+            "ev-access-1936-4160",
+            "ev-api-chain-OpenProcess-5036-4160",
+            "ev-source-target-5036-4160",
+            "ev-access-5036-4160",
+            "ev-api-chain-OpenProcess-508-4160",
+            "ev-source-target-508-4160",
+            "ev-access-508-4160",
+            "ev-api-chain-LoadLibrary-4160-4160",
+            "ev-api-chain-OpenProcess-4128-4160",
+            "ev-source-target-4128-4160",
+            "ev-access-4128-4160",
+            "ev-api-chain-OpenProcess-496-4160",
+            "ev-source-target-496-4160",
+            "ev-api-chain-OpenProcess-1148-4160",
+            "ev-source-target-1148-4160"
+          ]
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.67,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-2176",
+            "ev-source-target-1936-2176",
+            "ev-access-1936-2176",
+            "ev-api-chain-OpenProcess-5048-2176",
+            "ev-source-target-5048-2176",
+            "ev-access-5048-2176",
+            "ev-api-chain-OpenProcess-508-2176",
+            "ev-source-target-508-2176",
+            "ev-access-508-2176",
+            "ev-api-chain-LoadLibrary-2176-2176",
+            "ev-api-chain-OpenProcess-4240-2176",
+            "ev-source-target-4240-2176",
+            "ev-access-4240-2176",
+            "ev-api-chain-OpenProcess-1148-2176",
+            "ev-source-target-1148-2176",
+            "ev-api-chain-OpenProcess-496-2176",
+            "ev-source-target-496-2176"
+          ]
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 15,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 3.098,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4300",
+            "ev-source-target-1936-4300",
+            "ev-access-1936-4300",
+            "ev-api-chain-OpenProcess-5080-4300",
+            "ev-source-target-5080-4300",
+            "ev-access-5080-4300",
+            "ev-api-chain-OpenProcess-508-4300",
+            "ev-source-target-508-4300",
+            "ev-access-508-4300",
+            "ev-api-chain-LoadLibrary-4300-4300",
+            "ev-api-chain-OpenProcess-3952-4300",
+            "ev-source-target-3952-4300",
+            "ev-access-3952-4300",
+            "ev-api-chain-OpenProcess-1148-4300",
+            "ev-source-target-1148-4300"
+          ]
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 3.694,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-968",
+            "ev-source-target-1936-968",
+            "ev-access-1936-968",
+            "ev-api-chain-OpenProcess-5084-968",
+            "ev-source-target-5084-968",
+            "ev-access-5084-968",
+            "ev-api-chain-OpenProcess-508-968",
+            "ev-source-target-508-968",
+            "ev-access-508-968",
+            "ev-api-chain-LoadLibrary-968-968",
+            "ev-api-chain-OpenProcess-2944-968",
+            "ev-source-target-2944-968",
+            "ev-access-2944-968",
+            "ev-api-chain-LoadLibrary-4248-4248",
+            "ev-api-chain-OpenProcess-4248-968",
+            "ev-source-target-4248-968",
+            "ev-access-4248-968",
+            "ev-api-chain-CreateRemoteThread-4248-968",
+            "ev-remote-thread-4248-968",
+            "ev-api-chain-OpenProcess-1148-968",
+            "ev-source-target-1148-968",
+            "ev-api-chain-OpenProcess-496-968",
+            "ev-source-target-496-968"
+          ]
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 3.044,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-904",
+            "ev-source-target-1936-904",
+            "ev-access-1936-904",
+            "ev-api-chain-OpenProcess-5084-904",
+            "ev-source-target-5084-904",
+            "ev-access-5084-904",
+            "ev-api-chain-OpenProcess-508-904",
+            "ev-source-target-508-904",
+            "ev-access-508-904",
+            "ev-api-chain-LoadLibrary-904-904",
+            "ev-api-chain-OpenProcess-356-904",
+            "ev-source-target-356-904",
+            "ev-access-356-904",
+            "ev-api-chain-LoadLibrary-3960-3960",
+            "ev-api-chain-OpenProcess-3960-904",
+            "ev-source-target-3960-904",
+            "ev-access-3960-904",
+            "ev-api-chain-CreateRemoteThread-3960-904",
+            "ev-remote-thread-3960-904",
+            "ev-api-chain-OpenProcess-1148-904",
+            "ev-source-target-1148-904",
+            "ev-api-chain-OpenProcess-496-904",
+            "ev-source-target-496-904"
+          ]
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 2.274,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3844",
+            "ev-source-target-1936-3844",
+            "ev-access-1936-3844",
+            "ev-api-chain-OpenProcess-5084-3844",
+            "ev-source-target-5084-3844",
+            "ev-access-5084-3844",
+            "ev-api-chain-OpenProcess-508-3844",
+            "ev-source-target-508-3844",
+            "ev-access-508-3844",
+            "ev-api-chain-LoadLibrary-3844-3844",
+            "ev-api-chain-OpenProcess-904-3844",
+            "ev-source-target-904-3844",
+            "ev-access-904-3844",
+            "ev-api-chain-LoadLibrary-4120-4120",
+            "ev-api-chain-OpenProcess-4120-3844",
+            "ev-source-target-4120-3844",
+            "ev-access-4120-3844",
+            "ev-api-chain-CreateRemoteThread-4120-3844",
+            "ev-remote-thread-4120-3844",
+            "ev-api-chain-OpenProcess-1148-3844",
+            "ev-source-target-1148-3844",
+            "ev-api-chain-OpenProcess-496-3844",
+            "ev-source-target-496-3844"
+          ]
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 3.546,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3952",
+            "ev-source-target-1936-3952",
+            "ev-access-1936-3952",
+            "ev-api-chain-OpenProcess-5084-3952",
+            "ev-source-target-5084-3952",
+            "ev-access-5084-3952",
+            "ev-api-chain-OpenProcess-508-3952",
+            "ev-source-target-508-3952",
+            "ev-access-508-3952",
+            "ev-api-chain-LoadLibrary-3952-3952",
+            "ev-api-chain-OpenProcess-560-3952",
+            "ev-source-target-560-3952",
+            "ev-access-560-3952",
+            "ev-api-chain-OpenProcess-4196-3952",
+            "ev-source-target-4196-3952",
+            "ev-access-4196-3952",
+            "ev-api-chain-CreateRemoteThread-4196-3952",
+            "ev-remote-thread-4196-3952",
+            "ev-api-chain-OpenProcess-1148-3952",
+            "ev-source-target-1148-3952"
+          ]
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 3.705,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4292",
+            "ev-source-target-1936-4292",
+            "ev-access-1936-4292",
+            "ev-api-chain-OpenProcess-5080-4292",
+            "ev-source-target-5080-4292",
+            "ev-access-5080-4292",
+            "ev-api-chain-OpenProcess-508-4292",
+            "ev-source-target-508-4292",
+            "ev-access-508-4292",
+            "ev-api-chain-LoadLibrary-4292-4292",
+            "ev-api-chain-OpenProcess-3844-4292",
+            "ev-source-target-3844-4292",
+            "ev-access-3844-4292",
+            "ev-api-chain-OpenProcess-4108-4292",
+            "ev-source-target-4108-4292",
+            "ev-access-4108-4292",
+            "ev-api-chain-CreateRemoteThread-4108-4292",
+            "ev-remote-thread-4108-4292",
+            "ev-api-chain-OpenProcess-1148-4292",
+            "ev-source-target-1148-4292"
+          ]
+        }
+      ]
+    },
+    "no-static-pe": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 5,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 2.002,
+        "latency_ms_p95": 2.736,
+        "latency_ms_max": 2.736
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 2.002,
+          "latency_ms_p95": 2.736,
+          "latency_ms_max": 2.736
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 2.002,
+          "latency_ms_p95": 2.736,
+          "latency_ms_max": 2.736
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.024,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4160",
+            "ev-source-target-1936-4160",
+            "ev-access-1936-4160",
+            "ev-api-chain-OpenProcess-5036-4160",
+            "ev-source-target-5036-4160",
+            "ev-access-5036-4160",
+            "ev-api-chain-OpenProcess-508-4160",
+            "ev-source-target-508-4160",
+            "ev-access-508-4160",
+            "ev-api-chain-LoadLibrary-4160-4160",
+            "ev-api-chain-OpenProcess-4128-4160",
+            "ev-source-target-4128-4160",
+            "ev-access-4128-4160",
+            "ev-api-chain-OpenProcess-496-4160",
+            "ev-source-target-496-4160",
+            "ev-api-chain-OpenProcess-1148-4160",
+            "ev-source-target-1148-4160"
+          ]
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.046,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-2176",
+            "ev-source-target-1936-2176",
+            "ev-access-1936-2176",
+            "ev-api-chain-OpenProcess-5048-2176",
+            "ev-source-target-5048-2176",
+            "ev-access-5048-2176",
+            "ev-api-chain-OpenProcess-508-2176",
+            "ev-source-target-508-2176",
+            "ev-access-508-2176",
+            "ev-api-chain-LoadLibrary-2176-2176",
+            "ev-api-chain-OpenProcess-4240-2176",
+            "ev-source-target-4240-2176",
+            "ev-access-4240-2176",
+            "ev-api-chain-OpenProcess-1148-2176",
+            "ev-source-target-1148-2176",
+            "ev-api-chain-OpenProcess-496-2176",
+            "ev-source-target-496-2176"
+          ]
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 15,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 2.736,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4300",
+            "ev-source-target-1936-4300",
+            "ev-access-1936-4300",
+            "ev-api-chain-OpenProcess-5080-4300",
+            "ev-source-target-5080-4300",
+            "ev-access-5080-4300",
+            "ev-api-chain-OpenProcess-508-4300",
+            "ev-source-target-508-4300",
+            "ev-access-508-4300",
+            "ev-api-chain-LoadLibrary-4300-4300",
+            "ev-api-chain-OpenProcess-3952-4300",
+            "ev-source-target-3952-4300",
+            "ev-access-3952-4300",
+            "ev-api-chain-OpenProcess-1148-4300",
+            "ev-source-target-1148-4300"
+          ]
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 2.414,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-968",
+            "ev-source-target-1936-968",
+            "ev-access-1936-968",
+            "ev-api-chain-OpenProcess-5084-968",
+            "ev-source-target-5084-968",
+            "ev-access-5084-968",
+            "ev-api-chain-OpenProcess-508-968",
+            "ev-source-target-508-968",
+            "ev-access-508-968",
+            "ev-api-chain-LoadLibrary-968-968",
+            "ev-api-chain-OpenProcess-2944-968",
+            "ev-source-target-2944-968",
+            "ev-access-2944-968",
+            "ev-api-chain-LoadLibrary-4248-4248",
+            "ev-api-chain-OpenProcess-4248-968",
+            "ev-source-target-4248-968",
+            "ev-access-4248-968",
+            "ev-api-chain-CreateRemoteThread-4248-968",
+            "ev-remote-thread-4248-968",
+            "ev-api-chain-OpenProcess-1148-968",
+            "ev-source-target-1148-968",
+            "ev-api-chain-OpenProcess-496-968",
+            "ev-source-target-496-968"
+          ]
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 2.002,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-904",
+            "ev-source-target-1936-904",
+            "ev-access-1936-904",
+            "ev-api-chain-OpenProcess-5084-904",
+            "ev-source-target-5084-904",
+            "ev-access-5084-904",
+            "ev-api-chain-OpenProcess-508-904",
+            "ev-source-target-508-904",
+            "ev-access-508-904",
+            "ev-api-chain-LoadLibrary-904-904",
+            "ev-api-chain-OpenProcess-356-904",
+            "ev-source-target-356-904",
+            "ev-access-356-904",
+            "ev-api-chain-LoadLibrary-3960-3960",
+            "ev-api-chain-OpenProcess-3960-904",
+            "ev-source-target-3960-904",
+            "ev-access-3960-904",
+            "ev-api-chain-CreateRemoteThread-3960-904",
+            "ev-remote-thread-3960-904",
+            "ev-api-chain-OpenProcess-1148-904",
+            "ev-source-target-1148-904",
+            "ev-api-chain-OpenProcess-496-904",
+            "ev-source-target-496-904"
+          ]
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.407,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3844",
+            "ev-source-target-1936-3844",
+            "ev-access-1936-3844",
+            "ev-api-chain-OpenProcess-5084-3844",
+            "ev-source-target-5084-3844",
+            "ev-access-5084-3844",
+            "ev-api-chain-OpenProcess-508-3844",
+            "ev-source-target-508-3844",
+            "ev-access-508-3844",
+            "ev-api-chain-LoadLibrary-3844-3844",
+            "ev-api-chain-OpenProcess-904-3844",
+            "ev-source-target-904-3844",
+            "ev-access-904-3844",
+            "ev-api-chain-LoadLibrary-4120-4120",
+            "ev-api-chain-OpenProcess-4120-3844",
+            "ev-source-target-4120-3844",
+            "ev-access-4120-3844",
+            "ev-api-chain-CreateRemoteThread-4120-3844",
+            "ev-remote-thread-4120-3844",
+            "ev-api-chain-OpenProcess-1148-3844",
+            "ev-source-target-1148-3844",
+            "ev-api-chain-OpenProcess-496-3844",
+            "ev-source-target-496-3844"
+          ]
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.948,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3952",
+            "ev-source-target-1936-3952",
+            "ev-access-1936-3952",
+            "ev-api-chain-OpenProcess-5084-3952",
+            "ev-source-target-5084-3952",
+            "ev-access-5084-3952",
+            "ev-api-chain-OpenProcess-508-3952",
+            "ev-source-target-508-3952",
+            "ev-access-508-3952",
+            "ev-api-chain-LoadLibrary-3952-3952",
+            "ev-api-chain-OpenProcess-560-3952",
+            "ev-source-target-560-3952",
+            "ev-access-560-3952",
+            "ev-api-chain-OpenProcess-4196-3952",
+            "ev-source-target-4196-3952",
+            "ev-access-4196-3952",
+            "ev-api-chain-CreateRemoteThread-4196-3952",
+            "ev-remote-thread-4196-3952",
+            "ev-api-chain-OpenProcess-1148-3952",
+            "ev-source-target-1148-3952"
+          ]
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.77,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4292",
+            "ev-source-target-1936-4292",
+            "ev-access-1936-4292",
+            "ev-api-chain-OpenProcess-5080-4292",
+            "ev-source-target-5080-4292",
+            "ev-access-5080-4292",
+            "ev-api-chain-OpenProcess-508-4292",
+            "ev-source-target-508-4292",
+            "ev-access-508-4292",
+            "ev-api-chain-LoadLibrary-4292-4292",
+            "ev-api-chain-OpenProcess-3844-4292",
+            "ev-source-target-3844-4292",
+            "ev-access-3844-4292",
+            "ev-api-chain-OpenProcess-4108-4292",
+            "ev-source-target-4108-4292",
+            "ev-access-4108-4292",
+            "ev-api-chain-CreateRemoteThread-4108-4292",
+            "ev-remote-thread-4108-4292",
+            "ev-api-chain-OpenProcess-1148-4292",
+            "ev-source-target-1148-4292"
+          ]
+        }
+      ]
+    },
+    "no-memory": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 5,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 1.696,
+        "latency_ms_p95": 3.758,
+        "latency_ms_max": 3.758
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.696,
+          "latency_ms_p95": 3.758,
+          "latency_ms_max": 3.758
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.696,
+          "latency_ms_p95": 3.758,
+          "latency_ms_max": 3.758
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.2,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4160",
+            "ev-source-target-1936-4160",
+            "ev-access-1936-4160",
+            "ev-api-chain-OpenProcess-5036-4160",
+            "ev-source-target-5036-4160",
+            "ev-access-5036-4160",
+            "ev-api-chain-OpenProcess-508-4160",
+            "ev-source-target-508-4160",
+            "ev-access-508-4160",
+            "ev-api-chain-LoadLibrary-4160-4160",
+            "ev-api-chain-OpenProcess-4128-4160",
+            "ev-source-target-4128-4160",
+            "ev-access-4128-4160",
+            "ev-api-chain-OpenProcess-496-4160",
+            "ev-source-target-496-4160",
+            "ev-api-chain-OpenProcess-1148-4160",
+            "ev-source-target-1148-4160"
+          ]
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 17,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.234,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-2176",
+            "ev-source-target-1936-2176",
+            "ev-access-1936-2176",
+            "ev-api-chain-OpenProcess-5048-2176",
+            "ev-source-target-5048-2176",
+            "ev-access-5048-2176",
+            "ev-api-chain-OpenProcess-508-2176",
+            "ev-source-target-508-2176",
+            "ev-access-508-2176",
+            "ev-api-chain-LoadLibrary-2176-2176",
+            "ev-api-chain-OpenProcess-4240-2176",
+            "ev-source-target-4240-2176",
+            "ev-access-4240-2176",
+            "ev-api-chain-OpenProcess-1148-2176",
+            "ev-source-target-1148-2176",
+            "ev-api-chain-OpenProcess-496-2176",
+            "ev-source-target-496-2176"
+          ]
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 15,
+          "detectors": [
+            "access",
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 3.069,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4300",
+            "ev-source-target-1936-4300",
+            "ev-access-1936-4300",
+            "ev-api-chain-OpenProcess-5080-4300",
+            "ev-source-target-5080-4300",
+            "ev-access-5080-4300",
+            "ev-api-chain-OpenProcess-508-4300",
+            "ev-source-target-508-4300",
+            "ev-access-508-4300",
+            "ev-api-chain-LoadLibrary-4300-4300",
+            "ev-api-chain-OpenProcess-3952-4300",
+            "ev-source-target-3952-4300",
+            "ev-access-3952-4300",
+            "ev-api-chain-OpenProcess-1148-4300",
+            "ev-source-target-1148-4300"
+          ]
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 3.758,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-968",
+            "ev-source-target-1936-968",
+            "ev-access-1936-968",
+            "ev-api-chain-OpenProcess-5084-968",
+            "ev-source-target-5084-968",
+            "ev-access-5084-968",
+            "ev-api-chain-OpenProcess-508-968",
+            "ev-source-target-508-968",
+            "ev-access-508-968",
+            "ev-api-chain-LoadLibrary-968-968",
+            "ev-api-chain-OpenProcess-2944-968",
+            "ev-source-target-2944-968",
+            "ev-access-2944-968",
+            "ev-api-chain-LoadLibrary-4248-4248",
+            "ev-api-chain-OpenProcess-4248-968",
+            "ev-source-target-4248-968",
+            "ev-access-4248-968",
+            "ev-api-chain-CreateRemoteThread-4248-968",
+            "ev-remote-thread-4248-968",
+            "ev-api-chain-OpenProcess-1148-968",
+            "ev-source-target-1148-968",
+            "ev-api-chain-OpenProcess-496-968",
+            "ev-source-target-496-968"
+          ]
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.32,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-904",
+            "ev-source-target-1936-904",
+            "ev-access-1936-904",
+            "ev-api-chain-OpenProcess-5084-904",
+            "ev-source-target-5084-904",
+            "ev-access-5084-904",
+            "ev-api-chain-OpenProcess-508-904",
+            "ev-source-target-508-904",
+            "ev-access-508-904",
+            "ev-api-chain-LoadLibrary-904-904",
+            "ev-api-chain-OpenProcess-356-904",
+            "ev-source-target-356-904",
+            "ev-access-356-904",
+            "ev-api-chain-LoadLibrary-3960-3960",
+            "ev-api-chain-OpenProcess-3960-904",
+            "ev-source-target-3960-904",
+            "ev-access-3960-904",
+            "ev-api-chain-CreateRemoteThread-3960-904",
+            "ev-remote-thread-3960-904",
+            "ev-api-chain-OpenProcess-1148-904",
+            "ev-source-target-1148-904",
+            "ev-api-chain-OpenProcess-496-904",
+            "ev-source-target-496-904"
+          ]
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 23,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.696,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3844",
+            "ev-source-target-1936-3844",
+            "ev-access-1936-3844",
+            "ev-api-chain-OpenProcess-5084-3844",
+            "ev-source-target-5084-3844",
+            "ev-access-5084-3844",
+            "ev-api-chain-OpenProcess-508-3844",
+            "ev-source-target-508-3844",
+            "ev-access-508-3844",
+            "ev-api-chain-LoadLibrary-3844-3844",
+            "ev-api-chain-OpenProcess-904-3844",
+            "ev-source-target-904-3844",
+            "ev-access-904-3844",
+            "ev-api-chain-LoadLibrary-4120-4120",
+            "ev-api-chain-OpenProcess-4120-3844",
+            "ev-source-target-4120-3844",
+            "ev-access-4120-3844",
+            "ev-api-chain-CreateRemoteThread-4120-3844",
+            "ev-remote-thread-4120-3844",
+            "ev-api-chain-OpenProcess-1148-3844",
+            "ev-source-target-1148-3844",
+            "ev-api-chain-OpenProcess-496-3844",
+            "ev-source-target-496-3844"
+          ]
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 3.116,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-3952",
+            "ev-source-target-1936-3952",
+            "ev-access-1936-3952",
+            "ev-api-chain-OpenProcess-5084-3952",
+            "ev-source-target-5084-3952",
+            "ev-access-5084-3952",
+            "ev-api-chain-OpenProcess-508-3952",
+            "ev-source-target-508-3952",
+            "ev-access-508-3952",
+            "ev-api-chain-LoadLibrary-3952-3952",
+            "ev-api-chain-OpenProcess-560-3952",
+            "ev-source-target-560-3952",
+            "ev-access-560-3952",
+            "ev-api-chain-OpenProcess-4196-3952",
+            "ev-source-target-4196-3952",
+            "ev-access-4196-3952",
+            "ev-api-chain-CreateRemoteThread-4196-3952",
+            "ev-remote-thread-4196-3952",
+            "ev-api-chain-OpenProcess-1148-3952",
+            "ev-source-target-1148-3952"
+          ]
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 20,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.147,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-1936-4292",
+            "ev-source-target-1936-4292",
+            "ev-access-1936-4292",
+            "ev-api-chain-OpenProcess-5080-4292",
+            "ev-source-target-5080-4292",
+            "ev-access-5080-4292",
+            "ev-api-chain-OpenProcess-508-4292",
+            "ev-source-target-508-4292",
+            "ev-access-508-4292",
+            "ev-api-chain-LoadLibrary-4292-4292",
+            "ev-api-chain-OpenProcess-3844-4292",
+            "ev-source-target-3844-4292",
+            "ev-access-3844-4292",
+            "ev-api-chain-OpenProcess-4108-4292",
+            "ev-source-target-4108-4292",
+            "ev-access-4108-4292",
+            "ev-api-chain-CreateRemoteThread-4108-4292",
+            "ev-remote-thread-4108-4292",
+            "ev-api-chain-OpenProcess-1148-4292",
+            "ev-source-target-1148-4292"
+          ]
+        }
+      ]
+    },
+    "no-runtime-api": {
+      "metrics": {
+        "total": 8,
+        "evaluated": 8,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.375,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 1.9,
+        "latency_ms_p95": 3.262,
+        "latency_ms_max": 3.262
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.375,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.9,
+          "latency_ms_p95": 3.262,
+          "latency_ms_max": 3.262
+        }
+      },
+      "by_source": {
+        "sysmon": {
+          "total": 8,
+          "evaluated": 8,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 5,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.375,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 1.9,
+          "latency_ms_p95": 3.262,
+          "latency_ms_max": 3.262
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "D09-B01",
+          "run_id": "D09-B01-vm-20261217T113049Z-af058dd9",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry.jsonl",
+          "technique": "B01_target_only",
+          "expected_marker": "",
+          "controlled_change": "none",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B01-vm-20261217T113049Z-af058dd9/D09-B01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "D09-B01-vm-20261217T113049Z-af058dd9"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.229,
+          "evidence_ids": [
+            "ev-access-1936-4160",
+            "ev-access-5036-4160",
+            "ev-access-508-4160",
+            "ev-access-4128-4160"
+          ]
+        },
+        {
+          "scenario_id": "D09-B02",
+          "run_id": "D09-B02-vm-20261217T113213Z-c2602fa8",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry.jsonl",
+          "technique": "B02_self_dll",
+          "expected_marker": "",
+          "controlled_change": "selfdll",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B02-vm-20261217T113213Z-c2602fa8/D09-B02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "D09-B02-vm-20261217T113213Z-c2602fa8"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 1.9,
+          "evidence_ids": [
+            "ev-access-1936-2176",
+            "ev-access-5048-2176",
+            "ev-access-508-2176",
+            "ev-access-4240-2176"
+          ]
+        },
+        {
+          "scenario_id": "D09-B04",
+          "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry.jsonl",
+          "technique": "InjectionLab/B03",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/B03",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-B04-vm-20261217T113315Z-ff54a3df/D09-B04/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "D09-B04-vm-20261217T113315Z-ff54a3df"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 6,
+          "warnings": 0,
+          "latency_ms": 1.567,
+          "evidence_ids": [
+            "ev-access-1936-4300",
+            "ev-access-5080-4300",
+            "ev-access-508-4300",
+            "ev-access-3952-4300"
+          ]
+        },
+        {
+          "scenario_id": "D09-P01",
+          "run_id": "D09-P01-vm-20261217T113430Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry.jsonl",
+          "technique": "P01_crt",
+          "expected_marker": "",
+          "controlled_change": "crt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P01-vm-20261217T113430Z-4920965d/D09-P01/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "D09-P01-vm-20261217T113430Z-4920965d"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.538,
+          "evidence_ids": [
+            "ev-access-1936-968",
+            "ev-access-5084-968",
+            "ev-access-508-968",
+            "ev-access-2944-968",
+            "ev-access-4248-968"
+          ]
+        },
+        {
+          "scenario_id": "D09-P02",
+          "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry.jsonl",
+          "technique": "P02_nt",
+          "expected_marker": "",
+          "controlled_change": "nt",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P02-vm-20261217T113546Z-4920965d/D09-P02/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "D09-P02-vm-20261217T113546Z-4920965d"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 1.677,
+          "evidence_ids": [
+            "ev-access-1936-904",
+            "ev-access-5084-904",
+            "ev-access-508-904",
+            "ev-access-356-904",
+            "ev-access-3960-904"
+          ]
+        },
+        {
+          "scenario_id": "D09-P03",
+          "run_id": "D09-P03-vm-20261217T113658Z-4f596310",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry.jsonl",
+          "technique": "P03_stub",
+          "expected_marker": "",
+          "controlled_change": "stub",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/D09-P03-vm-20261217T113658Z-4f596310/D09-P03/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "D09-P03-vm-20261217T113658Z-4f596310"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 9,
+          "warnings": 0,
+          "latency_ms": 2.938,
+          "evidence_ids": [
+            "ev-access-1936-3844",
+            "ev-access-5084-3844",
+            "ev-access-508-3844",
+            "ev-access-904-3844",
+            "ev-access-4120-3844"
+          ]
+        },
+        {
+          "scenario_id": "IL-P05",
+          "run_id": "IL-P05-vm-20261217T113801Z-928f76f7",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry.jsonl",
+          "technique": "InjectionLab/P05",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P05",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P05-vm-20261217T113801Z-928f76f7/IL-P05/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "IL-P05-vm-20261217T113801Z-928f76f7"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 3.262,
+          "evidence_ids": [
+            "ev-access-1936-3952",
+            "ev-access-5084-3952",
+            "ev-access-508-3952",
+            "ev-access-560-3952",
+            "ev-access-4196-3952"
+          ]
+        },
+        {
+          "scenario_id": "IL-P06",
+          "run_id": "IL-P06-vm-20261217T113905Z-44802806",
+          "source_kind": "vm_capture",
+          "topic": "D09",
+          "label": "injection_attempt",
+          "format": "jsonl",
+          "path": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry.jsonl",
+          "technique": "InjectionLab/P06",
+          "expected_marker": "",
+          "controlled_change": "InjectionLab/P06",
+          "metadata": "../FootlessLoader/measurement-evidence/step4/runs/IL-P06-vm-20261217T113905Z-44802806/IL-P06/telemetry-metadata.json",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "IL-P06-vm-20261217T113905Z-44802806"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 7,
+          "warnings": 0,
+          "latency_ms": 2.44,
+          "evidence_ids": [
+            "ev-access-1936-4292",
+            "ev-access-5080-4292",
+            "ev-access-508-4292",
+            "ev-access-3844-4292",
+            "ev-access-4108-4292"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -152,12 +152,43 @@ def _pair_of(item: Dict[str, Any]) -> Optional[Any]:
     return None
 
 
-def detect_injection_behavior(evidence: Any) -> Optional[Dict[str, Any]]:
+def _stage_timestamp(item: Dict[str, Any]) -> Optional[str]:
+    """Best-effort evidence timestamp for the correlation-window check."""
+    details = item.get("details")
+    if not isinstance(details, dict):
+        return None
+    for key in ("timestamp", "writer_timestamp", "time"):
+        value = details.get(key)
+        if isinstance(value, str) and value:
+            return value
+    return None
+
+
+def _within_window(
+    items: Any, window_seconds: Optional[float]
+) -> bool:
+    """True when the stage timestamps of a chain fit the window."""
+    if window_seconds is None:
+        return True
+    from detection.timeutil import span_seconds
+
+    stamps = [_stage_timestamp(item) for item in items]
+    span = span_seconds([stamp for stamp in stamps if stamp])
+    if span is None:
+        return True  # not enough trustworthy timestamps -> do not drop
+    return span <= float(window_seconds)
+
+
+def detect_injection_behavior(
+    evidence: Any, window_seconds: Optional[float] = None
+) -> Optional[Dict[str, Any]]:
     """Emit PROCESS_INJECTION_BEHAVIOR for an open->memory->exec chain.
 
     Returns an evidence dict when open-process, memory-operation, and
     executable-region evidence share one pid pair in order (FR7.1);
-    otherwise None. Never raises: below-threshold input yields None.
+    otherwise None.  When ``window_seconds`` is given the chain must also
+    fit inside that correlation window.  Never raises: below-threshold
+    input yields None.
     """
     if not isinstance(evidence, list) or not evidence:
         return None
@@ -179,10 +210,10 @@ def detect_injection_behavior(evidence: Any) -> Optional[Dict[str, Any]]:
             continue
         slot = opens if stage == "open" else memories
         if pair not in slot:
-            slot[pair] = (index, evidence_id)
+            slot[pair] = (index, evidence_id, item)
     for pair in sorted(set(opens) & set(memories)):
-        open_index, open_id = opens[pair]
-        memory_index, memory_id = memories[pair]
+        open_index, open_id, open_item = opens[pair]
+        memory_index, memory_id, memory_item = memories[pair]
         if not open_index < memory_index:
             continue
         source, target = pair
@@ -198,6 +229,10 @@ def detect_injection_behavior(evidence: Any) -> Optional[Dict[str, Any]]:
                 if owner != target:
                     continue
             elif exec_pair != pair:
+                continue
+            if not _within_window(
+                (open_item, memory_item, exec_item), window_seconds
+            ):
                 continue
             details: Dict[str, Any] = {
                 "source_pid": source,

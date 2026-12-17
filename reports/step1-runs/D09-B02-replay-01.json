@@ -1,0 +1,54 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-LoadLibrary-3312-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 3312,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "image_load",
+        "api": "LoadLibrary",
+        "operation": "image_load",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-allocate_memory-3312-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 3312,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_memory_operation",
+        "api": "allocate_memory",
+        "operation": "allocate_memory",
+        "result": "success",
+        "memory_protection": "RW"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": null,
+  "verdict": "clean",
+  "stats": {
+    "evidence_count": 2,
+    "warning_count": 0,
+    "event_count": 3,
+    "layers": [
+      "runtime"
+    ]
+  },
+  "graph": {
+    "nodes": [],
+    "edges": []
+  }
+}

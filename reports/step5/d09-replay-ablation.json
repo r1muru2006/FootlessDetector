@@ -1,0 +1,5760 @@
+{
+  "generated_utc": "2026-12-17T12:21:04Z",
+  "manifest": "datasets/step4-manifests/d09-replay.csv",
+  "manifest_sha256": "f3ba7566340c74d3507312bebc6d2bab0315d8fd013d4384ca736c2cea3cd9d5",
+  "threshold": 6,
+  "detector_version": {
+    "commit": "46c104d",
+    "working_tree": "dirty"
+  },
+  "window_seconds": 10.0,
+  "include_partial": false,
+  "configurations": {
+    "full": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.267,
+        "latency_ms_p95": 0.848,
+        "latency_ms_max": 0.848
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 9,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.267,
+          "latency_ms_p95": 0.848,
+          "latency_ms_max": 0.848
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 8,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.267,
+          "latency_ms_p95": 0.848,
+          "latency_ms_max": 0.848
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.4,
+          "latency_ms_p95": 0.4,
+          "latency_ms_max": 0.4
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.521,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.258,
+          "evidence_ids": [
+            "ev-api-chain-LoadLibrary-3312-3312",
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.194,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-api-chain-OpenProcess-5150-5150"
+          ]
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.111,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-4210-4210"
+          ]
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "rwx"
+          ],
+          "layers": [
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.089,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-rwx-0xa00000"
+          ]
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.103,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.137,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-6310-6311",
+            "ev-source-target-6310-6311",
+            "ev-api-chain-OpenProcess-6320-6321",
+            "ev-source-target-6320-6321"
+          ]
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.32,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.261,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.267,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 14,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.319,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtQueueApcThread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.529,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-map_section-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f1000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.848,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-api-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.497,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.4,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-api-chain-OpenProcess-6200-6201",
+            "ev-source-target-6200-6201",
+            "ev-api-chain-LoadLibrary-6201-6201"
+          ]
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.579,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-9421-7302",
+            "ev-source-target-9421-7302",
+            "ev-access-9421-7302",
+            "ev-api-chain-allocate_memory-9421-7302",
+            "ev-api-chain-write_memory-9421-7302",
+            "ev-api-chain-NtCreateThreadEx-9421-7302",
+            "ev-remote-thread-9421-7302",
+            "ev-graph-9421-7302"
+          ]
+        }
+      ]
+    },
+    "static-only": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 7,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.4375,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.194,
+        "latency_ms_p95": 0.288,
+        "latency_ms_max": 0.288
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.4375,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.194,
+          "latency_ms_p95": 0.288,
+          "latency_ms_max": 0.288
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7,
+          "fn": 8,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.4666666666666667,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.194,
+          "latency_ms_p95": 0.288,
+          "latency_ms_max": 0.288
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.196,
+          "latency_ms_p95": 0.196,
+          "latency_ms_max": 0.196
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.267,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.173,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.136,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.113,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.09,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.083,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.14,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.217,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.194,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.241,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.261,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.254,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.24,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.127,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.196,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.288,
+          "evidence_ids": []
+        }
+      ]
+    },
+    "runtime-only": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.15,
+        "latency_ms_p95": 0.366,
+        "latency_ms_max": 0.366
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 9,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.15,
+          "latency_ms_p95": 0.366,
+          "latency_ms_max": 0.366
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 8,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.15,
+          "latency_ms_p95": 0.366,
+          "latency_ms_max": 0.366
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.23,
+          "latency_ms_p95": 0.23,
+          "latency_ms_max": 0.23
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.108,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.13,
+          "evidence_ids": [
+            "ev-api-chain-LoadLibrary-3312-3312",
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.127,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-api-chain-OpenProcess-5150-5150"
+          ]
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.103,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-4210-4210"
+          ]
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "rwx"
+          ],
+          "layers": [
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.087,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-rwx-0xa00000"
+          ]
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.135,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.123,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-6310-6311",
+            "ev-source-target-6310-6311",
+            "ev-api-chain-OpenProcess-6320-6321",
+            "ev-source-target-6320-6321"
+          ]
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.204,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.196,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.345,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 14,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.296,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtQueueApcThread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.366,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-map_section-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f1000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.296,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-api-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.15,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.23,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-api-chain-OpenProcess-6200-6201",
+            "ev-source-target-6200-6201",
+            "ev-api-chain-LoadLibrary-6201-6201"
+          ]
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.214,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-9421-7302",
+            "ev-source-target-9421-7302",
+            "ev-access-9421-7302",
+            "ev-api-chain-allocate_memory-9421-7302",
+            "ev-api-chain-write_memory-9421-7302",
+            "ev-api-chain-NtCreateThreadEx-9421-7302",
+            "ev-remote-thread-9421-7302",
+            "ev-graph-9421-7302"
+          ]
+        }
+      ]
+    },
+    "no-graph": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.125,
+        "latency_ms_p95": 0.303,
+        "latency_ms_max": 0.303
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 9,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.125,
+          "latency_ms_p95": 0.303,
+          "latency_ms_max": 0.303
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 8,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.125,
+          "latency_ms_p95": 0.303,
+          "latency_ms_max": 0.303
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.182,
+          "latency_ms_p95": 0.182,
+          "latency_ms_max": 0.182
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.118,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.117,
+          "evidence_ids": [
+            "ev-api-chain-LoadLibrary-3312-3312",
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.113,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-api-chain-OpenProcess-5150-5150"
+          ]
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.106,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-4210-4210"
+          ]
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "rwx"
+          ],
+          "layers": [
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.081,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-rwx-0xa00000"
+          ]
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.079,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.117,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-6310-6311",
+            "ev-source-target-6310-6311",
+            "ev-api-chain-OpenProcess-6320-6321",
+            "ev-source-target-6320-6321"
+          ]
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 10,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 7,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.205,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 10,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 7,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.194,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.303,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 9,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.247,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtQueueApcThread-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.27,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-map_section-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f1000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.231,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-api-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.125,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.182,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-api-chain-OpenProcess-6200-6201",
+            "ev-source-target-6200-6201",
+            "ev-api-chain-LoadLibrary-6201-6201"
+          ]
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 10,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 7,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.206,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-9421-7302",
+            "ev-source-target-9421-7302",
+            "ev-access-9421-7302",
+            "ev-api-chain-allocate_memory-9421-7302",
+            "ev-api-chain-write_memory-9421-7302",
+            "ev-api-chain-NtCreateThreadEx-9421-7302",
+            "ev-remote-thread-9421-7302"
+          ]
+        }
+      ]
+    },
+    "no-static-pe": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.142,
+        "latency_ms_p95": 0.255,
+        "latency_ms_max": 0.255
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 9,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.142,
+          "latency_ms_p95": 0.255,
+          "latency_ms_max": 0.255
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 8,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.142,
+          "latency_ms_p95": 0.255,
+          "latency_ms_max": 0.255
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.201,
+          "latency_ms_p95": 0.201,
+          "latency_ms_max": 0.201
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.099,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.112,
+          "evidence_ids": [
+            "ev-api-chain-LoadLibrary-3312-3312",
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.111,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-api-chain-OpenProcess-5150-5150"
+          ]
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.097,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-4210-4210"
+          ]
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "rwx"
+          ],
+          "layers": [
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.082,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-rwx-0xa00000"
+          ]
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.117,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.138,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-6310-6311",
+            "ev-source-target-6310-6311",
+            "ev-api-chain-OpenProcess-6320-6321",
+            "ev-source-target-6320-6321"
+          ]
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.209,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.212,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.254,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 14,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.245,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-NtQueueApcThread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.255,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-map_section-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f1000",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.247,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-api-chain-api-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.142,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.201,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-api-chain-OpenProcess-6200-6201",
+            "ev-source-target-6200-6201",
+            "ev-api-chain-LoadLibrary-6201-6201"
+          ]
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.211,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-9421-7302",
+            "ev-source-target-9421-7302",
+            "ev-access-9421-7302",
+            "ev-api-chain-allocate_memory-9421-7302",
+            "ev-api-chain-write_memory-9421-7302",
+            "ev-api-chain-NtCreateThreadEx-9421-7302",
+            "ev-remote-thread-9421-7302",
+            "ev-graph-9421-7302"
+          ]
+        }
+      ]
+    },
+    "no-memory": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 9,
+        "fp": 0,
+        "tn": 7,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "accuracy": 1.0,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.135,
+        "latency_ms_p95": 0.269,
+        "latency_ms_max": 0.269
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 9,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.135,
+          "latency_ms_p95": 0.269,
+          "latency_ms_max": 0.269
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 8,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": 0.0,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.135,
+          "latency_ms_p95": 0.269,
+          "latency_ms_max": 0.269
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr": null,
+          "accuracy": 1.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.178,
+          "latency_ms_p95": 0.178,
+          "latency_ms_max": 0.178
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.099,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.111,
+          "evidence_ids": [
+            "ev-api-chain-LoadLibrary-3312-3312",
+            "ev-api-chain-allocate_memory-3312-3312"
+          ]
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.119,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150",
+            "ev-api-chain-OpenProcess-5150-5150"
+          ]
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.102,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-4210-4210"
+          ]
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 1,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "api_chain"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.08,
+          "evidence_ids": [
+            "ev-api-chain-allocate_memory-5150-5150"
+          ]
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.077,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 4,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.114,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-6310-6311",
+            "ev-source-target-6310-6311",
+            "ev-api-chain-OpenProcess-6320-6321",
+            "ev-source-target-6320-6321"
+          ]
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.198,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.188,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.269,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 9,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.251,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-api-chain-NtQueueApcThread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.245,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-map_section-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.232,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-allocate_memory-4210-3312",
+            "ev-api-chain-write_memory-4210-3312",
+            "ev-api-chain-protect_memory-4210-3312",
+            "ev-api-chain-api-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-graph-4210-3312",
+            "ev-injection-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 5,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.135,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-NtCreateThreadEx-4210-3312",
+            "ev-remote-thread-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 8,
+          "run_ids": [],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "runtime"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.178,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-4210-3312",
+            "ev-source-target-4210-3312",
+            "ev-access-4210-3312",
+            "ev-api-chain-CreateRemoteThread-4210-3312",
+            "ev-remote-thread-4210-3312",
+            "ev-api-chain-OpenProcess-6200-6201",
+            "ev-source-target-6200-6201",
+            "ev-api-chain-LoadLibrary-6201-6201"
+          ]
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 12,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 8,
+          "detectors": [
+            "access",
+            "api_chain",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.205,
+          "evidence_ids": [
+            "ev-api-chain-NtOpenProcess-9421-7302",
+            "ev-source-target-9421-7302",
+            "ev-access-9421-7302",
+            "ev-api-chain-allocate_memory-9421-7302",
+            "ev-api-chain-write_memory-9421-7302",
+            "ev-api-chain-NtCreateThreadEx-9421-7302",
+            "ev-remote-thread-9421-7302",
+            "ev-graph-9421-7302"
+          ]
+        }
+      ]
+    },
+    "no-runtime-api": {
+      "metrics": {
+        "total": 16,
+        "evaluated": 16,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "tn": 7,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.4444444444444444,
+        "f1": 0.6153846153846154,
+        "fpr": 0.0,
+        "accuracy": 0.6875,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.242,
+        "latency_ms_p95": 0.61,
+        "latency_ms_max": 0.61
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 16,
+          "evaluated": 16,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "tn": 7,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "f1": 0.6153846153846154,
+          "fpr": 0.0,
+          "accuracy": 0.6875,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.242,
+          "latency_ms_p95": 0.61,
+          "latency_ms_max": 0.61
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 15,
+          "evaluated": 15,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "tn": 7,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "fpr": 0.0,
+          "accuracy": 0.7333333333333333,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.242,
+          "latency_ms_p95": 0.61,
+          "latency_ms_max": 0.61
+        },
+        "sysmon": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.266,
+          "latency_ms_p95": 0.266,
+          "latency_ms_max": 0.266
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "B01_target_only",
+          "run_id": "B01_target_only",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B01_target_only.jsonl",
+          "technique": "target-only",
+          "expected_marker": "",
+          "controlled_change": "no injector and no cross-process operation",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B01_target_only"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.099,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B02_self_dll",
+          "run_id": "B02_self_dll",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B02_self_dll.jsonl",
+          "technique": "self-load",
+          "expected_marker": "",
+          "controlled_change": "target loads its own marker DLL",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B02_self_dll"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.12,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B03_benign_app",
+          "run_id": "B03_benign_app",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B03_benign_app.jsonl",
+          "technique": "normal-app",
+          "expected_marker": "",
+          "controlled_change": "ordinary local memory and self open",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B03_benign_app"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.126,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B04_loader_noise",
+          "run_id": "B04_loader_noise",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B04_loader_noise.jsonl",
+          "technique": "resolver-only",
+          "expected_marker": "",
+          "controlled_change": "loader resolves APIs but never opens a target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B04_loader_noise"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.139,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B05_jit_rwx",
+          "run_id": "B05_jit_rwx",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B05_jit_rwx.jsonl",
+          "technique": "jit-rwx",
+          "expected_marker": "",
+          "controlled_change": "single same-process RWX region with no injection chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 3,
+          "run_ids": [
+            "B05_jit_rwx"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "rwx"
+          ],
+          "layers": [
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.242,
+          "evidence_ids": [
+            "ev-rwx-0xa00000"
+          ]
+        },
+        {
+          "scenario_id": "B06_weak_query",
+          "run_id": "B06_weak_query",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B06_weak_query.jsonl",
+          "technique": "weak-access",
+          "expected_marker": "",
+          "controlled_change": "cross-process query-only access",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B06_weak_query"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.114,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "B07_disjoint_pairs",
+          "run_id": "B07_disjoint_pairs",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+          "technique": "weak-cross-process-pairs",
+          "expected_marker": "",
+          "controlled_change": "two simulated source-target pairs with query-only opens and no memory or thread chain",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "B07_disjoint_pairs"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.214,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "P01_crt",
+          "run_id": "P01_crt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P01_crt.jsonl",
+          "technique": "create-remote-thread",
+          "expected_marker": "",
+          "controlled_change": "remote thread starts LoadLibraryW in the target",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "P01_crt"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "access",
+            "process_graph"
+          ],
+          "layers": [
+            "access",
+            "graph"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.437,
+          "evidence_ids": [
+            "ev-access-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P02_nt",
+          "run_id": "P02_nt",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P02_nt.jsonl",
+          "technique": "nt-create-thread-ex",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replaces CreateRemoteThread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "P02_nt"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "access",
+            "process_graph"
+          ],
+          "layers": [
+            "access",
+            "graph"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.472,
+          "evidence_ids": [
+            "ev-access-4210-3312",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P03_stub",
+          "run_id": "P03_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P03_stub.jsonl",
+          "technique": "rwx-transition-stub",
+          "expected_marker": "",
+          "controlled_change": "private RW buffer written then protected RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 6,
+          "run_ids": [
+            "P03_stub"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "access",
+            "process_graph",
+            "rx_anomaly"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.29,
+          "evidence_ids": [
+            "ev-access-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P04_apc",
+          "run_id": "P04_apc",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P04_apc.jsonl",
+          "technique": "apc-queue",
+          "expected_marker": "",
+          "controlled_change": "queue on an existing alertable thread",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 6,
+          "run_ids": [
+            "P04_apc"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "access",
+            "process_graph",
+            "rx_anomaly"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.598,
+          "evidence_ids": [
+            "ev-access-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P05_section",
+          "run_id": "P05_section",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P05_section.jsonl",
+          "technique": "section-mapping",
+          "expected_marker": "",
+          "controlled_change": "pagefile section mapped into the target as RX",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 6,
+          "run_ids": [
+            "P05_section"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "access",
+            "process_graph",
+            "rx_anomaly"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.61,
+          "evidence_ids": [
+            "ev-access-4210-3312",
+            "ev-rx-anomaly-0x1f1000",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P06_quiet_stub",
+          "run_id": "P06_quiet_stub",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P06_quiet_stub.jsonl",
+          "technique": "string-hidden",
+          "expected_marker": "",
+          "controlled_change": "API labels redacted in telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 6,
+          "run_ids": [
+            "P06_quiet_stub"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "access",
+            "process_graph",
+            "rx_anomaly"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.538,
+          "evidence_ids": [
+            "ev-access-4210-3312",
+            "ev-rx-anomaly-0x1f0000",
+            "ev-graph-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P07_nt_image",
+          "run_id": "P07_nt_image",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P07_nt_image.jsonl",
+          "technique": "existing-image-start",
+          "expected_marker": "",
+          "controlled_change": "thread starts at an address inside the target image",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "P07_nt_image"
+          ],
+          "evidence_count": 1,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.199,
+          "evidence_ids": [
+            "ev-access-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P08_sysmon_mixed",
+          "run_id": "",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P08_sysmon_mixed.jsonl",
+          "technique": "sysmon-correlation",
+          "expected_marker": "",
+          "controlled_change": "Sysmon EventID 10/8 plus benign noise",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [],
+          "evidence_count": 1,
+          "detectors": [
+            "access"
+          ],
+          "layers": [
+            "access"
+          ],
+          "sources": [
+            "sysmon"
+          ],
+          "group_count": 3,
+          "warnings": 0,
+          "latency_ms": 0.266,
+          "evidence_ids": [
+            "ev-access-4210-3312"
+          ]
+        },
+        {
+          "scenario_id": "P09_nt_other_ids",
+          "run_id": "P09_nt_other_ids",
+          "source_kind": "synthetic_replay",
+          "topic": "D09",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/P09_nt_other_ids.jsonl",
+          "technique": "nt-create-thread-ex-alt-ids",
+          "expected_marker": "",
+          "controlled_change": "NtCreateThreadEx replay with alternate source and target identifiers",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "suspicious",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 4,
+          "run_ids": [
+            "P09_nt_other_ids"
+          ],
+          "evidence_count": 2,
+          "detectors": [
+            "access",
+            "process_graph"
+          ],
+          "layers": [
+            "access",
+            "graph"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.395,
+          "evidence_ids": [
+            "ev-access-9421-7302",
+            "ev-graph-9421-7302"
+          ]
+        }
+      ]
+    }
+  }
+}

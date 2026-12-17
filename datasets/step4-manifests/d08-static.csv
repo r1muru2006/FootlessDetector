@@ -1,0 +1,7 @@
+scenario_id,run_id,label,format,path,metadata,topic,source_kind,technique,controlled_change
+D08-B01,,benign,pe,../FootlessLoader/dist/benign_app.exe,,D08,pe_artifact,static-api-hashing,benign_app.exe
+D08-B02,,benign,pe,../FootlessLoader/InjectionLab/bin/NT230_target.exe,,D08,pe_artifact,static-api-hashing,NT230_target.exe
+D08-B03,,benign,pe,../FootlessLoader/dist/benign_checksum.exe,,D08,pe_artifact,static-api-hashing,benign_checksum.exe
+D08-P01,,poc,pe,../FootlessLoader/dist/footless_loader.exe,,D08,pe_artifact,static-api-hashing,footless_loader.exe
+D08-P02,,poc,pe,../FootlessLoader/dist/footless_loader_seeded.exe,,D08,pe_artifact,static-api-hashing,footless_loader_seeded.exe
+D08-P03,,poc,pe,../FootlessLoader/dist/footless_loader_module_api.exe,,D08,pe_artifact,static-api-hashing,footless_loader_module_api.exe

@@ -1,0 +1,50 @@
+﻿{
+  "evaluation": {
+    "version": "2",
+    "status": "not_evaluated",
+    "reasons": [
+      "empty_input"
+    ],
+    "records_read": 0,
+    "records_parsed": 0,
+    "parse_errors": 0,
+    "event_count": 0,
+    "group_count": 0,
+    "sources": [],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "not_applicable",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "C:\\NT230\\FootlessDetector\\datasets\\telemetry\\invalid\\C01_empty.jsonl",
+        "kind": "jsonl",
+        "records_read": 0,
+        "records_parsed": 0,
+        "parse_errors": 0,
+        "status": "error",
+        "reasons": [
+          "empty_input"
+        ]
+      }
+    ]
+  },
+  "evidence": [],
+  "warnings": [],
+  "alert": null,
+  "verdict": "not_evaluated",
+  "stats": {
+    "evidence_count": 0,
+    "warning_count": 0,
+    "event_count": 0,
+    "group_count": 0,
+    "layers": [],
+    "status": "not_evaluated"
+  },
+  "results": []
+}
+

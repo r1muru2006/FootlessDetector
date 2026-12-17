@@ -1,0 +1,65 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "not_evaluated",
+    "reasons": [
+      "parse_error_all_records"
+    ],
+    "records_read": 3,
+    "records_parsed": 0,
+    "parse_errors": 3,
+    "event_count": 0,
+    "group_count": 0,
+    "sources": [],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "not_applicable",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "C:\\NT230\\FootlessDetector\\datasets\\telemetry\\invalid\\C02_corrupt.jsonl",
+        "kind": "jsonl",
+        "records_read": 3,
+        "records_parsed": 0,
+        "parse_errors": 3,
+        "status": "error",
+        "reasons": [
+          "parse_error_all_records"
+        ]
+      }
+    ]
+  },
+  "evidence": [],
+  "warnings": [
+    {
+      "input": "C:\\NT230\\FootlessDetector\\datasets\\telemetry\\invalid\\C02_corrupt.jsonl:1",
+      "detector": "jsonl",
+      "reason": "Expecting ',' delimiter: line 1 column 76 (char 75)"
+    },
+    {
+      "input": "C:\\NT230\\FootlessDetector\\datasets\\telemetry\\invalid\\C02_corrupt.jsonl:2",
+      "detector": "jsonl",
+      "reason": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "input": "C:\\NT230\\FootlessDetector\\datasets\\telemetry\\invalid\\C02_corrupt.jsonl:3",
+      "detector": "jsonl",
+      "reason": "Expecting property name enclosed in double quotes: line 1 column 48 (char 47)"
+    }
+  ],
+  "alert": null,
+  "verdict": "not_evaluated",
+  "stats": {
+    "evidence_count": 0,
+    "warning_count": 3,
+    "event_count": 0,
+    "group_count": 0,
+    "layers": [],
+    "status": "not_evaluated"
+  },
+  "results": []
+}

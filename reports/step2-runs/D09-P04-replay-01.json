@@ -1,0 +1,237 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 3,
+    "records_parsed": 3,
+    "parse_errors": 0,
+    "event_count": 2,
+    "group_count": 1,
+    "sources": [
+      "loader"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "ok",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "datasets/telemetry/P07_nt_image.jsonl",
+        "kind": "jsonl",
+        "records_read": 3,
+        "records_parsed": 3,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-NtOpenProcess-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "NtOpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-4210-3312",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-4210-3312",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 4210,
+        "target_pid": 3312,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_QUERY_INFORMATION",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "loader.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-NtCreateThreadEx-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "thread_creation",
+        "api": "NtCreateThreadEx",
+        "operation": "create_remote_thread",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-remote-thread-4210-3312",
+      "area": "runtime",
+      "detector": "remote_thread",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "thread_creation",
+        "operation": "create_remote_thread",
+        "event": "remote thread creation"
+      },
+      "weight": 3
+    }
+  ],
+  "warnings": [],
+  "alert": {
+    "alert_id": "alert-1",
+    "verdict": "alert",
+    "score": 8,
+    "chains": [
+      "ev-api-chain-NtOpenProcess-4210-3312",
+      "ev-source-target-4210-3312",
+      "ev-access-4210-3312",
+      "ev-api-chain-NtCreateThreadEx-4210-3312",
+      "ev-remote-thread-4210-3312"
+    ],
+    "layers": [
+      "access-rights",
+      "runtime-api"
+    ],
+    "detectors": [
+      "access",
+      "api_chain",
+      "remote_thread",
+      "source_target"
+    ],
+    "summary": "correlated 5 evidence items across 2 layers"
+  },
+  "verdict": "alert",
+  "stats": {
+    "evidence_count": 5,
+    "warning_count": 0,
+    "event_count": 2,
+    "group_count": 1,
+    "layers": [
+      "access",
+      "runtime"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "P07_nt_image:4210->3312",
+      "kind": "telemetry",
+      "run_id": "P07_nt_image",
+      "source": "loader",
+      "source_pid": 4210,
+      "target_pid": 3312,
+      "verdict": "alert",
+      "score": 8,
+      "alert": {
+        "alert_id": "alert-1",
+        "verdict": "alert",
+        "score": 8,
+        "chains": [
+          "ev-api-chain-NtOpenProcess-4210-3312",
+          "ev-source-target-4210-3312",
+          "ev-access-4210-3312",
+          "ev-api-chain-NtCreateThreadEx-4210-3312",
+          "ev-remote-thread-4210-3312"
+        ],
+        "layers": [
+          "access-rights",
+          "runtime-api"
+        ],
+        "detectors": [
+          "access",
+          "api_chain",
+          "remote_thread",
+          "source_target"
+        ],
+        "summary": "correlated 5 evidence items across 2 layers"
+      },
+      "evidence_ids": [
+        "ev-api-chain-NtOpenProcess-4210-3312",
+        "ev-source-target-4210-3312",
+        "ev-access-4210-3312",
+        "ev-api-chain-NtCreateThreadEx-4210-3312",
+        "ev-remote-thread-4210-3312"
+      ],
+      "evidence_count": 5,
+      "timestamp_ok": true
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pid": 4210,
+        "name": "loader.exe",
+        "role": "source"
+      },
+      {
+        "pid": 3312,
+        "name": "footless_target.exe",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process",
+          "create_remote_thread"
+        ],
+        "count": 2
+      }
+    ]
+  }
+}

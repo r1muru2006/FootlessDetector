@@ -1,0 +1,2 @@
+{"EventID":1,"UtcTime":"2026-11-13T01:20:00.000Z","Image":"C:\\Lab\\footless_loader.exe","ProcessId":4210,"CommandLine":"footless_loader.exe inject --pid 3312 --method nt"}
+{"EventID":1,"UtcTime":"2026-11-13T01:20:00.100Z","Image":"C:\\Lab\\footless_target.exe","ProcessId":3312,"CommandLine":"footless_target.exe run1 20"}

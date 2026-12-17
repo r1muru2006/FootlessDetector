@@ -1,0 +1,398 @@
+{
+  "generated_utc": "2026-12-17T12:21:03Z",
+  "manifest": "datasets/step4-manifests/d08-runtime.csv",
+  "manifest_sha256": "4b5e87792e91436d44387d9b0bc3d1cf55b79e1173b978ce05741b63039e64f3",
+  "detector_commit": "46c104d",
+  "detector_working_tree": "dirty",
+  "threshold": 6,
+  "window_seconds": 10.0,
+  "layers": null,
+  "include_partial": false,
+  "metrics": {
+    "total": 7,
+    "evaluated": 6,
+    "excluded": 1,
+    "evaluated_fraction": 0.8571428571428571,
+    "tp": 3,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "excluded_by_reason": {
+      "sensor_collection_failed": 1
+    },
+    "latency_ms_p50": 1.095,
+    "latency_ms_p95": 2.513,
+    "latency_ms_max": 2.513
+  },
+  "by_format": {
+    "jsonl": {
+      "total": 7,
+      "evaluated": 6,
+      "excluded": 1,
+      "evaluated_fraction": 0.8571428571428571,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {
+        "sensor_collection_failed": 1
+      },
+      "latency_ms_p50": 1.095,
+      "latency_ms_p95": 2.513,
+      "latency_ms_max": 2.513
+    }
+  },
+  "by_source": {
+    "frida": {
+      "total": 7,
+      "evaluated": 6,
+      "excluded": 1,
+      "evaluated_fraction": 0.8571428571428571,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {
+        "sensor_collection_failed": 1
+      },
+      "latency_ms_p50": 1.095,
+      "latency_ms_p95": 2.513,
+      "latency_ms_max": 2.513
+    }
+  },
+  "by_source_kind": {
+    "vm_capture_instrumented": {
+      "total": 7,
+      "evaluated": 6,
+      "excluded": 1,
+      "evaluated_fraction": 0.8571428571428571,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {
+        "sensor_collection_failed": 1
+      },
+      "latency_ms_p50": 1.095,
+      "latency_ms_p95": 2.513,
+      "latency_ms_max": 2.513
+    }
+  },
+  "by_topic": {
+    "D08": {
+      "total": 7,
+      "evaluated": 6,
+      "excluded": 1,
+      "evaluated_fraction": 0.8571428571428571,
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "excluded_by_reason": {
+        "sensor_collection_failed": 1
+      },
+      "latency_ms_p50": 1.095,
+      "latency_ms_p95": 2.513,
+      "latency_ms_max": 2.513
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "D08-B01",
+      "run_id": "D08-B01-frida-20261217T115137Z-7167bf44",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "benign",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-B01-frida-20261217T115137Z-7167bf44/D08-B01/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "benign_app.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-B01-frida-20261217T115137Z-7167bf44/D08-B01/resolve-metadata.json",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": false,
+      "predicted_alert": false,
+      "observed_verdict": "no_alert",
+      "verdict": "clean",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 0,
+      "run_ids": [
+        "D08-B01-frida-20261217T115137Z-7167bf44"
+      ],
+      "evidence_count": 0,
+      "detectors": [],
+      "layers": [],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 1.141,
+      "evidence_ids": []
+    },
+    {
+      "scenario_id": "D08-B02",
+      "run_id": "D08-B02-frida-20261217T115250Z-4af738f2",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "benign",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-B02-frida-20261217T115250Z-4af738f2/D08-B02/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "NT230_target.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-B02-frida-20261217T115250Z-4af738f2/D08-B02/resolve-metadata.json",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": false,
+      "predicted_alert": false,
+      "observed_verdict": "no_alert",
+      "verdict": "clean",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 0,
+      "run_ids": [
+        "D08-B02-frida-20261217T115250Z-4af738f2"
+      ],
+      "evidence_count": 0,
+      "detectors": [],
+      "layers": [],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 0.515,
+      "evidence_ids": []
+    },
+    {
+      "scenario_id": "D08-B03",
+      "run_id": "D08-B03-frida-20261217T115409Z-4af738f2",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "benign",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-B03-frida-20261217T115409Z-4af738f2/D08-B03/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "benign_checksum.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-B03-frida-20261217T115409Z-4af738f2/D08-B03/resolve-metadata.json",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": false,
+      "predicted_alert": false,
+      "observed_verdict": "no_alert",
+      "verdict": "clean",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 0,
+      "run_ids": [
+        "D08-B03-frida-20261217T115409Z-4af738f2"
+      ],
+      "evidence_count": 0,
+      "detectors": [],
+      "layers": [],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 0.45,
+      "evidence_ids": []
+    },
+    {
+      "scenario_id": "D08-P01",
+      "run_id": "D08-P01-frida-20261217T114201Z-b14805a5",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "poc",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P01-frida-20261217T114201Z-b14805a5/D08-P01/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "footless_loader.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P01-frida-20261217T114201Z-b14805a5/D08-P01/resolve-metadata.json",
+      "excluded": true,
+      "exclusion_reason": "sensor_collection_failed",
+      "label_positive": true,
+      "predicted_alert": false,
+      "observed_verdict": "not_evaluated",
+      "verdict": "not_evaluated",
+      "evaluation_status": "not_evaluated",
+      "reasons": [
+        "sensor_collection_failed"
+      ],
+      "score": 0,
+      "run_ids": [],
+      "evidence_count": 0,
+      "detectors": [],
+      "layers": [],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 0,
+      "warnings": 0,
+      "latency_ms": 0.972,
+      "evidence_ids": []
+    },
+    {
+      "scenario_id": "D08-P01",
+      "run_id": "D08-P01-frida-20261217T115021Z-4af738f2",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "poc",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P01-frida-20261217T115021Z-4af738f2/D08-P01/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "footless_loader.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P01-frida-20261217T115021Z-4af738f2/D08-P01/resolve-metadata.json",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": true,
+      "predicted_alert": true,
+      "observed_verdict": "alert",
+      "verdict": "alert",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 6,
+      "run_ids": [
+        "D08-P01-frida-20261217T115021Z-4af738f2"
+      ],
+      "evidence_count": 2,
+      "detectors": [
+        "export_hash_resolve",
+        "peb_module_hash"
+      ],
+      "layers": [
+        "memory",
+        "runtime"
+      ],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 2.513,
+      "evidence_ids": [
+        "d08-D08-P01-frida-20261217T115021Z-4af738f2-4240-peb",
+        "d08-D08-P01-frida-20261217T115021Z-4af738f2-4240-export"
+      ]
+    },
+    {
+      "scenario_id": "D08-P02",
+      "run_id": "D08-P02-frida-20261217T115522Z-4af738f2",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "poc",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P02-frida-20261217T115522Z-4af738f2/D08-P02/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "footless_loader_seeded.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P02-frida-20261217T115522Z-4af738f2/D08-P02/resolve-metadata.json",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": true,
+      "predicted_alert": true,
+      "observed_verdict": "alert",
+      "verdict": "alert",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 6,
+      "run_ids": [
+        "D08-P02-frida-20261217T115522Z-4af738f2"
+      ],
+      "evidence_count": 2,
+      "detectors": [
+        "export_hash_resolve",
+        "peb_module_hash"
+      ],
+      "layers": [
+        "memory",
+        "runtime"
+      ],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 1.095,
+      "evidence_ids": [
+        "d08-D08-P02-frida-20261217T115522Z-4af738f2-2176-peb",
+        "d08-D08-P02-frida-20261217T115522Z-4af738f2-2176-export"
+      ]
+    },
+    {
+      "scenario_id": "D08-P03",
+      "run_id": "D08-P03-frida-20261217T115636Z-4af738f2",
+      "source_kind": "vm_capture_instrumented",
+      "topic": "D08",
+      "label": "poc",
+      "format": "jsonl",
+      "path": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P03-frida-20261217T115636Z-4af738f2/D08-P03/resolve.jsonl",
+      "technique": "resolver-observation",
+      "expected_marker": "",
+      "controlled_change": "footless_loader_module_api.exe",
+      "metadata": "../FootlessLoader/measurement-evidence/step4/d08-runtime/D08-P03-frida-20261217T115636Z-4af738f2/D08-P03/resolve-metadata.json",
+      "excluded": false,
+      "exclusion_reason": "",
+      "label_positive": true,
+      "predicted_alert": true,
+      "observed_verdict": "alert",
+      "verdict": "alert",
+      "evaluation_status": "evaluated",
+      "reasons": [],
+      "score": 6,
+      "run_ids": [
+        "D08-P03-frida-20261217T115636Z-4af738f2"
+      ],
+      "evidence_count": 2,
+      "detectors": [
+        "export_hash_resolve",
+        "peb_module_hash"
+      ],
+      "layers": [
+        "memory",
+        "runtime"
+      ],
+      "sources": [
+        "frida"
+      ],
+      "group_count": 1,
+      "warnings": 0,
+      "latency_ms": 1.707,
+      "evidence_ids": [
+        "d08-D08-P03-frida-20261217T115636Z-4af738f2-2832-peb",
+        "d08-D08-P03-frida-20261217T115636Z-4af738f2-2832-export"
+      ]
+    }
+  ]
+}

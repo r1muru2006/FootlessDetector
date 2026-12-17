@@ -7,6 +7,7 @@ the static/runtime trade-off instead of only the headline F1.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -25,6 +26,8 @@ CONFIGURATIONS = (
     ("runtime-only", ["runtime", "memory", "access", "graph"]),
     ("no-graph", ["static", "static_pe", "runtime", "memory", "access"]),
     ("no-static-pe", ["static", "runtime", "memory", "access", "graph"]),
+    ("no-memory", ["static", "static_pe", "runtime", "access", "graph"]),
+    ("no-runtime-api", ["static", "static_pe", "memory", "access", "graph"]),
 )
 
 
@@ -33,13 +36,19 @@ def run_configuration(
     allowlist: List[str],
     threshold,
     layers,
+    window_seconds=None,
+    include_partial: bool = False,
 ) -> Dict[str, Any]:
     results = [
-        evaluate.run_row(row, allowlist, threshold, layers) for row in rows
+        evaluate.run_row(
+            row, allowlist, threshold, layers, window_seconds, include_partial
+        )
+        for row in rows
     ]
     return {
         "metrics": evaluate.compute_metrics(results),
-        "by_format": evaluate.group_metrics(results),
+        "by_format": evaluate.group_metrics(results, "format"),
+        "by_source": evaluate.group_metrics(results, "source"),
         "results": results,
     }
 
@@ -97,25 +106,46 @@ def render(document: Dict[str, Any]) -> str:
 
 
 def main(argv: List[str]) -> int:
-    manifest = (
-        argv[argv.index("--manifest") + 1]
-        if "--manifest" in argv
-        else os.path.join(ROOT, "datasets", "manifest.csv")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--manifest", default=os.path.join(ROOT, "datasets", "manifest.csv")
     )
-    threshold = None
+    parser.add_argument("--threshold", type=int, default=evaluate.ALERT_THRESHOLD)
+    parser.add_argument("--window-seconds", type=float, default=evaluate.DEFAULT_WINDOW_SECONDS)
+    parser.add_argument("--include-partial", action="store_true")
+    parser.add_argument("--out", default=os.path.join(ROOT, "reports", "ablation.json"))
+    parser.add_argument("--markdown", default=os.path.join(ROOT, "reports", "ablation.md"))
+    args = parser.parse_args(argv)
+    manifest = args.manifest
+    threshold = args.threshold
     allowlist: List[str] = []
-    rows = evaluate.load_manifest(manifest)
+    try:
+        rows = evaluate.load_manifest(manifest)
+    except ValueError as exc:
+        parser.error(str(exc))
     configurations: Dict[str, Any] = {}
     for name, layers in CONFIGURATIONS:
-        configurations[name] = run_configuration(rows, allowlist, threshold, layers)
+        configurations[name] = run_configuration(
+            rows,
+            allowlist,
+            threshold,
+            layers,
+            args.window_seconds,
+            args.include_partial,
+        )
     document = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "manifest": os.path.relpath(manifest, ROOT),
+        "manifest_sha256": evaluate.manifest_digest(manifest),
+        "threshold": threshold,
+        "detector_version": evaluate.detector_version(),
+        "window_seconds": args.window_seconds,
+        "include_partial": bool(args.include_partial),
         "configurations": configurations,
     }
-    out_json = os.path.join(ROOT, "reports", "ablation.json")
-    out_md = os.path.join(ROOT, "reports", "ablation.md")
-    os.makedirs(os.path.dirname(out_json), exist_ok=True)
+    out_json = args.out
+    out_md = args.markdown
+    os.makedirs(os.path.dirname(out_json) or ".", exist_ok=True)
     with open(out_json, "w", encoding="utf-8") as handle:
         json.dump(document, handle, indent=2)
         handle.write("\n")

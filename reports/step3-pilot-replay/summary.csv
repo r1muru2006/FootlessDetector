@@ -1,0 +1,7 @@
+check_id,input,source_kind,evaluation_status,verdict,alert_score,group_count,reasons
+D09-P02-replay-01,datasets/telemetry/P02_nt.jsonl,synthetic_replay,evaluated,alert,12,1,
+D09-P05-replay-01,datasets/telemetry/P09_nt_other_ids.jsonl,synthetic_replay,evaluated,alert,12,1,
+D09-C01-replay-01,datasets/telemetry/invalid/C01_empty.jsonl,synthetic_replay,not_evaluated,not_evaluated,,0,empty_input
+D09-C02-replay-01,datasets/telemetry/invalid/C02_corrupt.jsonl,synthetic_replay,not_evaluated,not_evaluated,,0,parse_error_all_records
+D09-C03-replay-01,datasets/telemetry/invalid/C03_missing_coverage.jsonl,synthetic_replay,not_evaluated,not_evaluated,,0,coverage_unknown
+D09-C04-replay-01,datasets/regression/B08_benign_trio_shared_scan.jsonl,synthetic_replay,evaluated,suspicious,,3,

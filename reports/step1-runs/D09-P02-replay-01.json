@@ -1,0 +1,253 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-NtOpenProcess-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "NtOpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-4210-3312",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-4210-3312",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 4210,
+        "target_pid": 3312,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_QUERY_INFORMATION",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "loader.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-allocate_memory-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_memory_operation",
+        "api": "allocate_memory",
+        "operation": "allocate_memory",
+        "result": "success",
+        "memory_protection": "RW"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-write_memory-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.030Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_memory_operation",
+        "api": "write_memory",
+        "operation": "write_memory",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-NtCreateThreadEx-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.040Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "thread_creation",
+        "api": "NtCreateThreadEx",
+        "operation": "create_remote_thread",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-remote-thread-4210-3312",
+      "area": "runtime",
+      "detector": "remote_thread",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.040Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "thread_creation",
+        "operation": "create_remote_thread",
+        "event": "remote thread creation"
+      },
+      "weight": 3
+    },
+    {
+      "evidence_id": "ev-graph-4210-3312",
+      "area": "graph",
+      "detector": "process_graph",
+      "details": {
+        "behavior": "PROCESS_GRAPH_INJECTION_EDGE",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process",
+          "allocate_memory",
+          "write_memory",
+          "create_remote_thread"
+        ],
+        "edge_count": 5,
+        "node_count": 2,
+        "edge_count_total": 1,
+        "graph": {
+          "nodes": [
+            {
+              "pid": 4210,
+              "name": "loader.exe",
+              "role": "source"
+            },
+            {
+              "pid": 3312,
+              "name": "footless_target.exe",
+              "role": "target"
+            }
+          ],
+          "edges": [
+            {
+              "source_pid": 4210,
+              "source_name": "loader.exe",
+              "target_pid": 3312,
+              "target_name": "footless_target.exe",
+              "operations": [
+                "open_process",
+                "allocate_memory",
+                "write_memory",
+                "create_remote_thread"
+              ],
+              "count": 5
+            }
+          ]
+        }
+      },
+      "weight": 2
+    }
+  ],
+  "warnings": [],
+  "alert": {
+    "alert_id": "alert-1",
+    "verdict": "alert",
+    "score": 12,
+    "chains": [
+      "ev-api-chain-NtOpenProcess-4210-3312",
+      "ev-source-target-4210-3312",
+      "ev-access-4210-3312",
+      "ev-api-chain-allocate_memory-4210-3312",
+      "ev-api-chain-write_memory-4210-3312",
+      "ev-api-chain-NtCreateThreadEx-4210-3312",
+      "ev-remote-thread-4210-3312",
+      "ev-graph-4210-3312"
+    ],
+    "layers": [
+      "access-rights",
+      "process-graph",
+      "runtime-api"
+    ],
+    "detectors": [
+      "access",
+      "api_chain",
+      "process_graph",
+      "remote_thread",
+      "source_target"
+    ],
+    "summary": "correlated 8 evidence items across 3 layers"
+  },
+  "verdict": "alert",
+  "stats": {
+    "evidence_count": 8,
+    "warning_count": 0,
+    "event_count": 5,
+    "layers": [
+      "access",
+      "graph",
+      "runtime"
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "pid": 4210,
+        "name": "loader.exe",
+        "role": "source"
+      },
+      {
+        "pid": 3312,
+        "name": "footless_target.exe",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process",
+          "allocate_memory",
+          "write_memory",
+          "create_remote_thread"
+        ],
+        "count": 5
+      }
+    ]
+  }
+}

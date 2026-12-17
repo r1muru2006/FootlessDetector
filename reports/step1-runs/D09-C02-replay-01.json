@@ -1,0 +1,28 @@
+{
+  "evidence": [],
+  "warnings": [
+    {
+      "input": "datasets/telemetry/invalid/C02_corrupt.jsonl:1",
+      "detector": "jsonl",
+      "reason": "Expecting ',' delimiter: line 1 column 76 (char 75)"
+    },
+    {
+      "input": "datasets/telemetry/invalid/C02_corrupt.jsonl:2",
+      "detector": "jsonl",
+      "reason": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "input": "datasets/telemetry/invalid/C02_corrupt.jsonl:3",
+      "detector": "jsonl",
+      "reason": "Expecting property name enclosed in double quotes: line 1 column 48 (char 47)"
+    }
+  ],
+  "alert": null,
+  "verdict": "clean",
+  "stats": {
+    "evidence_count": 0,
+    "warning_count": 3,
+    "event_count": 0,
+    "layers": []
+  }
+}

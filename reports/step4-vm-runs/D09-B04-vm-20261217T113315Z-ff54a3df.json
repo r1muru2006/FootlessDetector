@@ -1,0 +1,538 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 45,
+    "records_parsed": 45,
+    "parse_errors": 0,
+    "event_count": 43,
+    "group_count": 6,
+    "sources": [
+      "sysmon"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "ok",
+      "required_event_classes": [
+        8,
+        10
+      ],
+      "observed_event_classes": [
+        1,
+        5,
+        7,
+        10
+      ],
+      "sensor_status": "collected",
+      "metadata": true
+    },
+    "inputs": [
+      {
+        "input": "C:\\NT230\\FootlessLoader\\measurement-evidence\\step4\\runs\\D09-B04-vm-20261217T113315Z-ff54a3df\\D09-B04\\telemetry.jsonl",
+        "kind": "jsonl",
+        "records_read": 45,
+        "records_parsed": 45,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-1936-4300",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.355",
+        "source_pid": 1936,
+        "source_name": "MsMpEng.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-1936-4300",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.355",
+        "source_pid": 1936,
+        "source_name": "MsMpEng.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-1936-4300",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 1936,
+        "target_pid": 4300,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_QUERY_INFORMATION",
+          "PROCESS_QUERY_LIMITED_INFORMATION",
+          "PROCESS_VM_READ"
+        ],
+        "matched_rights": [
+          "PROCESS_VM_READ"
+        ],
+        "source_name": "MsMpEng.exe",
+        "target_name": "NT230_target.exe",
+        "timestamp": "2026-12-17 11:33:27.528",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-5080-4300",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.355",
+        "source_pid": 5080,
+        "source_name": "powershell.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-5080-4300",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.355",
+        "source_pid": 5080,
+        "source_name": "powershell.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-5080-4300",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 5080,
+        "target_pid": 4300,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "PROCESS_QUERY_INFORMATION",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "powershell.exe",
+        "target_name": "NT230_target.exe",
+        "timestamp": "2026-12-17 11:33:27.355",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-508-4300",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.355",
+        "source_pid": 508,
+        "source_name": "csrss.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-508-4300",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.355",
+        "source_pid": 508,
+        "source_name": "csrss.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-508-4300",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 508,
+        "target_pid": 4300,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "PROCESS_QUERY_INFORMATION",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "csrss.exe",
+        "target_name": "NT230_target.exe",
+        "timestamp": "2026-12-17 11:33:27.355",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-LoadLibrary-4300-4300",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.413",
+        "source_pid": 4300,
+        "source_name": "NT230_target.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "image_load",
+        "api": "LoadLibrary",
+        "operation": "image_load",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-3952-4300",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.780",
+        "source_pid": 3952,
+        "source_name": "conhost.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-3952-4300",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:33:27.780",
+        "source_pid": 3952,
+        "source_name": "conhost.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-3952-4300",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 3952,
+        "target_pid": 4300,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "PROCESS_QUERY_INFORMATION",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "conhost.exe",
+        "target_name": "NT230_target.exe",
+        "timestamp": "2026-12-17 11:33:27.780",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-1148-4300",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:33:35.635",
+        "source_pid": 1148,
+        "source_name": "VBoxService.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-1148-4300",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:33:35.635",
+        "source_pid": 1148,
+        "source_name": "VBoxService.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": null,
+  "verdict": "suspicious",
+  "stats": {
+    "evidence_count": 15,
+    "warning_count": 0,
+    "event_count": 43,
+    "group_count": 6,
+    "layers": [
+      "access",
+      "runtime"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "D09-B04-vm-20261217T113315Z-ff54a3df:1936->4300",
+      "kind": "telemetry",
+      "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+      "source": "sysmon",
+      "source_pid": 1936,
+      "target_pid": 4300,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-1936-4300",
+        "ev-source-target-1936-4300",
+        "ev-access-1936-4300"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-B04-vm-20261217T113315Z-ff54a3df:5080->4300",
+      "kind": "telemetry",
+      "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+      "source": "sysmon",
+      "source_pid": 5080,
+      "target_pid": 4300,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-5080-4300",
+        "ev-source-target-5080-4300",
+        "ev-access-5080-4300"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-B04-vm-20261217T113315Z-ff54a3df:508->4300",
+      "kind": "telemetry",
+      "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+      "source": "sysmon",
+      "source_pid": 508,
+      "target_pid": 4300,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-508-4300",
+        "ev-source-target-508-4300",
+        "ev-access-508-4300"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-B04-vm-20261217T113315Z-ff54a3df:proc-4300",
+      "kind": "telemetry",
+      "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+      "source": "sysmon",
+      "source_pid": 4300,
+      "target_pid": 4300,
+      "verdict": "clean",
+      "score": 1,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-LoadLibrary-4300-4300"
+      ],
+      "evidence_count": 1,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-B04-vm-20261217T113315Z-ff54a3df:3952->4300",
+      "kind": "telemetry",
+      "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+      "source": "sysmon",
+      "source_pid": 3952,
+      "target_pid": 4300,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-3952-4300",
+        "ev-source-target-3952-4300",
+        "ev-access-3952-4300"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-B04-vm-20261217T113315Z-ff54a3df:1148->4300",
+      "kind": "telemetry",
+      "run_id": "D09-B04-vm-20261217T113315Z-ff54a3df",
+      "source": "sysmon",
+      "source_pid": 1148,
+      "target_pid": 4300,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-1148-4300",
+        "ev-source-target-1148-4300"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pid": 1936,
+        "name": "MsMpEng.exe",
+        "role": "source"
+      },
+      {
+        "pid": 4300,
+        "name": "NT230_target.exe",
+        "role": "target"
+      },
+      {
+        "pid": 5080,
+        "name": "powershell.exe",
+        "role": "source"
+      },
+      {
+        "pid": 508,
+        "name": "csrss.exe",
+        "role": "source"
+      },
+      {
+        "pid": 3952,
+        "name": "conhost.exe",
+        "role": "source"
+      },
+      {
+        "pid": 1148,
+        "name": "VBoxService.exe",
+        "role": "source"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 1936,
+        "source_name": "MsMpEng.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 32
+      },
+      {
+        "source_pid": 5080,
+        "source_name": "powershell.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 2
+      },
+      {
+        "source_pid": 508,
+        "source_name": "csrss.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      },
+      {
+        "source_pid": 3952,
+        "source_name": "conhost.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      },
+      {
+        "source_pid": 1148,
+        "source_name": "VBoxService.exe",
+        "target_pid": 4300,
+        "target_name": "NT230_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      }
+    ]
+  }
+}

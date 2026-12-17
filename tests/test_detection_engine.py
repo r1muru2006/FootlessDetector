@@ -75,6 +75,7 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(document["evidence"], [])
 
     def test_malformed_json_is_warning_not_crash(self):
+        """Step 2: fully unparseable input is not_evaluated, not clean."""
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "bad.json")
             with open(path, "w", encoding="utf-8") as handle:
@@ -82,7 +83,13 @@ class TestEngine(unittest.TestCase):
             document = analyze_path(path)
             self.assertEqual(document["evidence"], [])
             self.assertEqual(len(document["warnings"]), 1)
-            self.assertEqual(document["verdict"], "clean")
+            self.assertEqual(document["verdict"], "not_evaluated")
+            self.assertEqual(
+                document["evaluation"]["status"], "not_evaluated"
+            )
+            self.assertIn(
+                "parse_error_all_records", document["evaluation"]["reasons"]
+            )
 
     def test_directory_aggregates_evidence(self):
         with tempfile.TemporaryDirectory() as directory:

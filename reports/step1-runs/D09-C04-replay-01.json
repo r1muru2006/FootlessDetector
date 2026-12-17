@@ -1,0 +1,144 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-allocate_memory-5150-5150",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 5150,
+        "source_name": "loader.exe",
+        "target_pid": 5150,
+        "target_name": "notepad.exe",
+        "event_type": "process_memory_operation",
+        "api": "allocate_memory",
+        "operation": "allocate_memory",
+        "result": "success",
+        "memory_protection": "RW"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-5150-5150",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 5150,
+        "source_name": "loader.exe",
+        "target_pid": 5150,
+        "target_name": "notepad.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-rwx-0xa00000",
+      "area": "memory",
+      "detector": "rwx",
+      "details": {
+        "memory_protection": "RWX",
+        "base_address": "0xa00000",
+        "size": 65536,
+        "type": "private",
+        "owner_pid": 5150,
+        "owner_process": "notepad.exe"
+      },
+      "weight": 3
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "notepad.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-4210-3312",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "notepad.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": {
+    "alert_id": "alert-1",
+    "verdict": "alert",
+    "score": 7,
+    "chains": [
+      "ev-api-chain-allocate_memory-5150-5150",
+      "ev-api-chain-OpenProcess-5150-5150",
+      "ev-rwx-0xa00000",
+      "ev-api-chain-OpenProcess-4210-3312",
+      "ev-source-target-4210-3312"
+    ],
+    "layers": [
+      "memory",
+      "runtime-api"
+    ],
+    "detectors": [
+      "api_chain",
+      "rwx",
+      "source_target"
+    ],
+    "summary": "correlated 5 evidence items across 2 layers"
+  },
+  "verdict": "alert",
+  "stats": {
+    "evidence_count": 5,
+    "warning_count": 0,
+    "event_count": 6,
+    "layers": [
+      "memory",
+      "runtime"
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "pid": 4210,
+        "name": "loader.exe",
+        "role": "source"
+      },
+      {
+        "pid": 3312,
+        "name": "notepad.exe",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "notepad.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      }
+    ]
+  }
+}

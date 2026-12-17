@@ -18,6 +18,7 @@ from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parent
 TELEMETRY = ROOT / "telemetry"
+REGRESSION = ROOT / "regression"
 
 LOADER_PID = 4210
 TARGET_PID = 3312
@@ -153,6 +154,89 @@ def scenario_nt() -> List[Dict[str, Any]]:
     records = base_source("P02_nt", "nt")
     records += remote_memory("P02_nt", 2)
     records.append(remote_thread("P02_nt", 4, "NtCreateThreadEx", "0x7ffb00001000"))
+    return records
+
+
+def scenario_nt_other_ids() -> List[Dict[str, Any]]:
+    """D09-P05: P02 replay with different simulated source/target identifiers.
+
+    Event sequence, memory base (0x1f0000) and thread start address
+    (0x7ffb00001000) are identical to P02_nt.  The only controlled change is
+    the set of simulated identifiers: source/target PID, TIDs, image names,
+    marker DLL path and the loader pid/tid recorded on every line.
+    """
+    name = "P09_nt_other_ids"
+    source_pid = 9421
+    target_pid = 7302
+    records = [
+        record(
+            name,
+            0,
+            "source_target",
+            pid=source_pid,
+            tid=9422,
+            method="nt",
+            source_pid=source_pid,
+            source_image=r"C:\Lab\alt_loader.exe",
+            target_pid=target_pid,
+            target_tid=7303,
+            target_image=r"C:\Lab\alt_target.exe",
+            marker_dll=r"C:\Lab\alt_marker.dll",
+            process_access_mask="0x10143a",
+        ),
+        record(
+            name,
+            1,
+            "process_open",
+            pid=source_pid,
+            tid=9422,
+            operation="open_process",
+            api="NtOpenProcess",
+            source_pid=source_pid,
+            target_pid=target_pid,
+            requested_access=RIGHT_MEMORY,
+            access_mask="0x10143a",
+            ntstatus="0x00000000",
+        ),
+        record(
+            name,
+            2,
+            "memory_allocate",
+            pid=source_pid,
+            tid=9422,
+            operation="allocate_memory",
+            base_address=REMOTE_BUFFER,
+            size=512,
+            memory_protection="RW",
+            ntstatus="0x00000000",
+        ),
+        record(
+            name,
+            3,
+            "memory_write",
+            pid=source_pid,
+            tid=9422,
+            operation="write_memory",
+            base_address=REMOTE_BUFFER,
+            size=64,
+            bytes_written=64,
+            ntstatus="0x00000000",
+        ),
+        record(
+            name,
+            4,
+            "remote_thread",
+            pid=source_pid,
+            tid=9422,
+            operation="create_remote_thread",
+            api="NtCreateThreadEx",
+            target_pid=target_pid,
+            new_tid=7304,
+            start_address="0x7ffb00001000",
+            argument=REMOTE_BUFFER,
+            result="success",
+        ),
+    ]
     return records
 
 
@@ -304,6 +388,43 @@ def scenario_benign_selfdll() -> List[Dict[str, Any]]:
     return records
 
 
+def scenario_disjoint_pairs() -> List[Dict[str, Any]]:
+    """D09-B03: two simulated source-target pairs with discrete, weak events.
+
+    Each pair only opens the target with query rights.  The two pairs are
+    independent: scoring each pair on its own must stay at no_alert, and
+    the evidence must keep the two (source_pid, target_pid) pairs apart.
+    """
+    name = "B07_disjoint_pairs"
+    pairs = (
+        (6310, 6311, r"C:\Lab\inventory_svc.exe", "PROCESS_QUERY_INFORMATION"),
+        (6320, 6321, r"C:\Lab\backup_agent.exe",
+         "PROCESS_QUERY_LIMITED_INFORMATION"),
+    )
+    records: List[Dict[str, Any]] = []
+    for index, (source_pid, target_pid, source_image, right) in enumerate(
+        pairs
+    ):
+        records.append(
+            record(
+                name,
+                index,
+                "process_open",
+                pid=source_pid,
+                tid=source_pid,
+                operation="open_process",
+                api="OpenProcess",
+                source_pid=source_pid,
+                source_image=source_image,
+                target_pid=target_pid,
+                target_image=r"C:\Lab\worker.exe",
+                requested_access=[right],
+                ntstatus="0x00000000",
+            )
+        )
+    return records
+
+
 def scenario_benign_app() -> List[Dict[str, Any]]:
     records = [
         record(
@@ -372,8 +493,9 @@ def scenario_benign_rwx() -> List[Dict[str, Any]]:
     ]
 
 
-def write_jsonl(name: str, records: List[Dict[str, Any]]) -> None:
-    path = TELEMETRY / name
+def write_jsonl(name: str, records: List[Dict[str, Any]], directory: Path = TELEMETRY) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / name
     with path.open("w", encoding="utf-8") as handle:
         for item in records:
             handle.write(json.dumps(item, separators=(",", ":")) + "\n")
@@ -582,6 +704,23 @@ def scenario_injectionlab_runtime() -> List[Dict[str, Any]]:
     return records
 
 
+def write_regression_shared_scan() -> None:
+    """Step-2 regression input: three benign runs scanned as one batch.
+
+    Each fixture is benign on its own (clean, suspicious, clean — no alert).
+    Merged into one file (or one directory scan) the current engine sums the
+    scores of three independent run_ids and alerts:
+    B03_benign_app + B05_jit_rwx + B06_weak_query -> alert, score 7.
+    The per-run_id scoring fix must keep this bundle at no_alert.
+    """
+    records = (
+        scenario_benign_app()
+        + scenario_benign_rwx()
+        + scenario_benign_query()
+    )
+    write_jsonl("B08_benign_trio_shared_scan.jsonl", records, REGRESSION)
+
+
 def write_loader_log_sample() -> None:
     """A realistic single-run loader.log with benign control noise."""
     write_jsonl(
@@ -632,10 +771,13 @@ def main() -> None:
     write_jsonl("P05_section.jsonl", scenario_section())
     write_jsonl("P06_quiet_stub.jsonl", scenario_stub(quiet=True))
     write_jsonl("P07_nt_image.jsonl", scenario_nt_image())
+    write_jsonl("P09_nt_other_ids.jsonl", scenario_nt_other_ids())
+    write_jsonl("B07_disjoint_pairs.jsonl", scenario_disjoint_pairs())
     write_sysmon()
     write_jsonl("X01_debugger_like.jsonl", scenario_debugger_like())
     write_jsonl("X02_benign_installer.jsonl", scenario_benign_installer())
     write_jsonl("X04_injectionlab_runtime.jsonl", scenario_injectionlab_runtime())
+    write_regression_shared_scan()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,229 @@
+﻿{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 5,
+    "records_parsed": 5,
+    "parse_errors": 0,
+    "event_count": 6,
+    "group_count": 3,
+    "sources": [
+      "loader"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "ok",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "C:\\NT230\\FootlessDetector\\datasets\\regression\\B08_benign_trio_shared_scan.jsonl",
+        "kind": "jsonl",
+        "records_read": 5,
+        "records_parsed": 5,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-allocate_memory-5150-5150",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 5150,
+        "source_name": "loader.exe",
+        "target_pid": 5150,
+        "target_name": "notepad.exe",
+        "event_type": "process_memory_operation",
+        "api": "allocate_memory",
+        "operation": "allocate_memory",
+        "result": "success",
+        "memory_protection": "RW"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-5150-5150",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 5150,
+        "source_name": "loader.exe",
+        "target_pid": 5150,
+        "target_name": "notepad.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-allocate_memory-5150-5150",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 5150,
+        "source_name": "loader.exe",
+        "target_pid": 5150,
+        "target_name": "target.exe",
+        "event_type": "process_memory_operation",
+        "api": "allocate_memory",
+        "operation": "allocate_memory",
+        "result": "success",
+        "memory_protection": "RWX"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-rwx-0xa00000",
+      "area": "memory",
+      "detector": "rwx",
+      "details": {
+        "memory_protection": "RWX",
+        "base_address": "0xa00000",
+        "size": 65536,
+        "type": "private",
+        "owner_pid": 5150,
+        "owner_process": "target.exe"
+      },
+      "weight": 3
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-4210-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-4210-3312",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": null,
+  "verdict": "suspicious",
+  "stats": {
+    "evidence_count": 6,
+    "warning_count": 0,
+    "event_count": 6,
+    "group_count": 3,
+    "layers": [
+      "memory",
+      "runtime"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "B03_benign_app:proc-5150",
+      "kind": "telemetry",
+      "run_id": "B03_benign_app",
+      "source": "loader",
+      "source_pid": 5150,
+      "target_pid": 5150,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-allocate_memory-5150-5150",
+        "ev-api-chain-OpenProcess-5150-5150"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "B05_jit_rwx:proc-5150",
+      "kind": "telemetry",
+      "run_id": "B05_jit_rwx",
+      "source": "loader",
+      "source_pid": 5150,
+      "target_pid": 5150,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-allocate_memory-5150-5150",
+        "ev-rwx-0xa00000"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "B06_weak_query:4210->3312",
+      "kind": "telemetry",
+      "run_id": "B06_weak_query",
+      "source": "loader",
+      "source_pid": 4210,
+      "target_pid": 3312,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-4210-3312",
+        "ev-source-target-4210-3312"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pid": 4210,
+        "name": "loader.exe",
+        "role": "source"
+      },
+      {
+        "pid": 3312,
+        "name": "target.exe",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 4210,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      }
+    ]
+  }
+}
+

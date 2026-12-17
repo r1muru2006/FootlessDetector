@@ -99,12 +99,39 @@ def suspicious_edges(graph: Dict[str, Any]) -> List[Dict[str, Any]]:
     return result
 
 
-def detect_graph_behavior(events: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+def detect_graph_behavior(
+    events: List[Dict[str, Any]], window_seconds: Optional[float] = None
+) -> Optional[Dict[str, Any]]:
+    """Emit one PROCESS_GRAPH_INJECTION_EDGE when an edge is suspicious.
+
+    When ``window_seconds`` is set, an edge whose contributing events span
+    more than that window is not emitted (two events outside the
+    correlation window must not form a chain).
+    """
     graph = build_graph(events)
     edges = suspicious_edges(graph)
     if not edges:
         return None
-    edge = edges[0]
+    chosen = None
+    for edge in edges:
+        if window_seconds is not None:
+            from detection.timeutil import span_seconds
+
+            stamps = [
+                event.get("timestamp")
+                for event in events
+                if isinstance(event, dict)
+                and event.get("source_pid") == edge["source_pid"]
+                and event.get("target_pid") == edge["target_pid"]
+            ]
+            span = span_seconds(stamps)
+            if span is not None and span > float(window_seconds):
+                continue
+        chosen = edge
+        break
+    if chosen is None:
+        return None
+    edge = chosen
     return {
         "evidence_id": "ev-graph-%d-%d"
         % (edge["source_pid"], edge["target_pid"]),

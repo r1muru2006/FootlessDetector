@@ -16,9 +16,71 @@ positive. Mã tương ứng nằm trong `detection/`, `static/`, `runtime/`.
 | GUIDE event | có `api` + source/target | normalize rồi chạy detector |
 | Region | có `protection` | RWX/RX |
 | Stub summary | `function`/`loop`, `export_traversal`, `imports` | static detector tương ứng |
-| Directory | path là thư mục | phân tích từng file rồi correlate một lần |
+| Directory | path là thư mục | PE/static theo file; mọi record telemetry gom chung rồi chia theo `run_id`/cặp |
 
 Malformed item → `warnings` có `input`, `detector`, `reason`; run tiếp tục.
+Record dạng collector (`event_id` + `data`, kể cả khi nằm trong list JSON)
+đi qua **cùng** pipeline telemetry như record `EventID`, không bị xếp vào nhóm
+static; trạng thái `evaluation` được giữ nguyên khi hợp nhất kết quả.
+
+## 1a. Đọc dữ liệu và `evaluation` (bước 2)
+
+- JSON/JSONL/CSV đọc bằng `utf-8-sig` (nhận BOM từ PowerShell); lỗi giải mã →
+  warning + lý do `decode_error`.
+- JSONL đếm `records_read` (dòng có nội dung), `records_parsed`, `parse_errors`.
+  File rỗng → `empty_input`; lỗi toàn bộ → `parse_error_all_records`; có dòng đúng
+  lẫn dòng lỗi → tiếp tục chấm phần đúng, `status=partial`.
+- PE không hợp lệ → `pe_parse_error`; PE hợp lệ có 0 evidence → `evaluated`/`clean`.
+- Output luôn có `evaluation`: `status` (`evaluated`/`partial`/`not_evaluated`),
+  `reasons`, các bộ đếm, `sources`, `window_seconds`, `coverage`, `inputs`.
+  `verdict=not_evaluated` ⇔ `status=not_evaluated`, `alert=null`.
+
+## 1b. Chia nhóm trước khi correlation (bước 2)
+
+1. Record được chia theo `run_id` trước khi áp context của loader; record không có
+   `run_id` lấy từ metadata (nếu là Sysmon) hoặc nhóm cục bộ theo file.
+2. Trong một lượt, chia theo nguồn (`loader`/`sysmon`/`generic`) rồi theo cặp
+   `(source_pid, target_pid)`; process tự thao tác là `proc-<pid>`. Vùng nhớ được
+   gắn vào cặp `(writer, owner)` nếu có `writer_pid`, còn lại theo `owner_pid`.
+3. Event được sắp theo timestamp (stable) trước khi phân tích; bản ghi loader được
+   sắp trước khi normalize để context `source_target` đi từ record sớm nhất.
+4. Cửa sổ correlation mặc định **10 giây** (`--window-seconds`), ghi trong
+   `evaluation.window_seconds`; `injection_behavior`, `process_graph` và liên kết
+   vùng nhớ (`rx_anomaly`) không ghép hai event vượt cửa sổ.
+5. Scoring chạy trên từng nhóm; `results[]` giữ verdict/score/evidence của nhóm.
+   Top-level `alert` lấy từ nhóm alert có score cao nhất (thứ tự ổn định);
+   không có alert thì lấy mức cao nhất (`suspicious`/`clean`). Nhiều lượt không
+   bao giờ cộng điểm chung.
+6. Mức đầy đủ và nguồn (`sources`) được ghi trong `evaluation`; evaluator loại
+   `partial`/`not_evaluated` khỏi mẫu số và báo theo nguồn.
+7. Với thư mục: PE/static xử lý theo file; **mọi record telemetry được gom trước**
+   rồi mới normalize/correlation, nên hai file cùng `run_id`/cặp PID cho cùng kết
+   quả như một file ghép. Record trùng bị loại trong bucket `run_id` trước khi
+   chấm: khóa sensor (`provider`, `event_id`, `record_id`/`EventRecordID`) chỉ
+   dùng khi record ID thực sự tồn tại (khác `None`/rỗng/`0`); nếu thiếu, hai
+   event cùng loại nhưng nội dung khác nhau **không** bị gộp, và chỉ bản ghi có
+   nội dung JSON giống hệt mới coi là trùng.
+
+## 1c. Coverage metadata cho Sysmon (bước 2)
+
+`--metadata FILE` nhận JSON không chứa ground truth/verdict:
+
+```json
+{"run_id":"D09-B01-vm-...","source_kind":"vm_capture",
+ "window":{"start_utc":"...","end_utc":"..."},
+ "required_event_classes":[8,10],
+ "sensor":{"name":"Sysmon","version":"15.x","channel":"Microsoft-Windows-Sysmon/Operational",
+           "config_ref":"telemetry/sysmon-footless.xml","status":"collected",
+           "event_classes_configured":[1,5,7,8,10],"error":"","event_count":42}}
+```
+
+- Record Sysmon không có `run_id` sẽ thuộc run trong metadata.
+- Coverage: dữ liệu có EID 8/10 → `ok`; metadata `status=failed` →
+  `sensor_collection_failed`; thiếu class bắt buộc → `required_event_class_unavailable`;
+  thiếu metadata/không xác minh được class → `coverage_unknown`. Mọi trường hợp
+  không `ok` ⇒ `not_evaluated`.
+- Metadata xác nhận sensor hoạt động đủ class thì một capture benign **không có**
+  EID 8/10 vẫn được chấm `evaluated`/`clean` (không bị loại oan).
 
 ## 2. Static PE features
 

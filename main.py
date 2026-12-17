@@ -3,10 +3,17 @@
 Usage:
     python main.py <target> [--format auto|json|jsonl|pe|telemetry]
         [--allowlist FILE] [--threshold N] [--out FILE]
+        [--metadata FILE] [--window-seconds S]
 
 Target may be a PE file, a JSON/JSONL telemetry file, an evidence batch,
 or a directory of these.  Stdout is one JSON document:
-evidence, warnings, alert or null, verdict, stats (and features/graph).
+evaluation, evidence, warnings, alert or null, verdict, stats, results
+(and features/graph).
+
+``--metadata`` points at a coverage/collection metadata JSON (run_id,
+sensor status, configured event classes, observation window).  It is used
+only to verify input coverage; it never carries ground truth or expected
+verdicts.
 
 Exit codes: 0 clean run (any verdict), 2 bad target/usage, 1 internal
 failure.  Thin orchestration only; all detection lives in detection/ and
@@ -25,7 +32,8 @@ from detection.scoring import correlate
 
 USAGE = (
     "usage: python main.py <target> [--format auto|json|jsonl|pe|telemetry]\n"
-    "       [--allowlist FILE] [--threshold N] [--out FILE]"
+    "       [--allowlist FILE] [--threshold N] [--out FILE]\n"
+    "       [--metadata FILE] [--window-seconds S]"
 )
 
 
@@ -55,6 +63,16 @@ def build_document(
     }
 
 
+def load_metadata(path: Optional[str]) -> Optional[Dict[str, Any]]:
+    if not path:
+        return None
+    with open(path, "r", encoding="utf-8-sig") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, dict):
+        raise ValueError("metadata must be a JSON object")
+    return payload
+
+
 def parse_arguments(argv: List[str]) -> Tuple[Optional[str], Dict[str, Any]]:
     target: Optional[str] = None
     options: Dict[str, Any] = {
@@ -62,6 +80,8 @@ def parse_arguments(argv: List[str]) -> Tuple[Optional[str], Dict[str, Any]]:
         "allowlist": None,
         "threshold": None,
         "out": None,
+        "metadata": None,
+        "window_seconds": None,
     }
     index = 1
     while index < len(argv):
@@ -83,6 +103,15 @@ def parse_arguments(argv: List[str]) -> Tuple[Optional[str], Dict[str, Any]]:
             index += 2
         elif arg == "--out" and value:
             options["out"] = value
+            index += 2
+        elif arg == "--metadata" and value:
+            options["metadata"] = value
+            index += 2
+        elif arg == "--window-seconds" and value:
+            try:
+                options["window_seconds"] = float(value)
+            except ValueError:
+                raise ValueError("--window-seconds expects a number")
             index += 2
         elif arg.startswith("-"):
             raise ValueError("unknown option: %s" % arg)
@@ -111,11 +140,16 @@ def main(argv: List[str]) -> int:
         return 2
     try:
         allowlist = load_allowlist(options["allowlist"])
+        metadata = load_metadata(options["metadata"])
         document = analyze_path(
             target,
             allowlist=allowlist,
             threshold=options["threshold"],
             force_format=options["format"],
+            metadata=metadata,
+            window_seconds=options["window_seconds"]
+            if options["window_seconds"] is not None
+            else 10.0,
         )
     except (OSError, ValueError) as exc:
         print("error: %s" % exc, file=sys.stderr)

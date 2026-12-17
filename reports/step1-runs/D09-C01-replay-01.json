@@ -1,0 +1,12 @@
+{
+  "evidence": [],
+  "warnings": [],
+  "alert": null,
+  "verdict": "clean",
+  "stats": {
+    "evidence_count": 0,
+    "warning_count": 0,
+    "event_count": 0,
+    "layers": []
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 48,
+    "records_parsed": 48,
+    "parse_errors": 0,
+    "event_count": 44,
+    "group_count": 9,
+    "sources": [
+      "sysmon"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "ok",
+      "required_event_classes": [
+        8,
+        10
+      ],
+      "observed_event_classes": [
+        1,
+        5,
+        7,
+        8,
+        10
+      ],
+      "sensor_status": "collected",
+      "metadata": true
+    },
+    "inputs": [
+      {
+        "input": "C:\\NT230\\FootlessLoader\\measurement-evidence\\step4\\runs\\D09-P02-vm-20261217T113546Z-4920965d\\D09-P02\\telemetry.jsonl",
+        "kind": "jsonl",
+        "records_read": 48,
+        "records_parsed": 48,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-1936-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.686",
+        "source_pid": 1936,
+        "source_name": "MsMpEng.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-1936-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.686",
+        "source_pid": 1936,
+        "source_name": "MsMpEng.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-1936-904",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 1936,
+        "target_pid": 904,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_QUERY_INFORMATION",
+          "PROCESS_QUERY_LIMITED_INFORMATION",
+          "PROCESS_VM_READ"
+        ],
+        "matched_rights": [
+          "PROCESS_VM_READ"
+        ],
+        "source_name": "MsMpEng.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-12-17 11:35:48.828",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-5084-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.686",
+        "source_pid": 5084,
+        "source_name": "powershell.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-5084-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.686",
+        "source_pid": 5084,
+        "source_name": "powershell.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-5084-904",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 5084,
+        "target_pid": 904,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "PROCESS_QUERY_INFORMATION",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "powershell.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-12-17 11:35:48.686",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-508-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.686",
+        "source_pid": 508,
+        "source_name": "csrss.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-508-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.686",
+        "source_pid": 508,
+        "source_name": "csrss.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-508-904",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 508,
+        "target_pid": 904,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "PROCESS_QUERY_INFORMATION",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "csrss.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-12-17 11:35:48.686",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-LoadLibrary-904-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:48.740",
+        "source_pid": 904,
+        "source_name": "footless_target.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "image_load",
+        "api": "LoadLibrary",
+        "operation": "image_load",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-356-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.194",
+        "source_pid": 356,
+        "source_name": "conhost.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-356-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.194",
+        "source_pid": 356,
+        "source_name": "conhost.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-356-904",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 356,
+        "target_pid": 904,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_WRITE",
+          "PROCESS_VM_READ",
+          "PROCESS_QUERY_INFORMATION",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "conhost.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-12-17 11:35:49.194",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-LoadLibrary-3960-3960",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.608",
+        "source_pid": 3960,
+        "source_name": "footless_loader.exe",
+        "target_pid": 3960,
+        "target_name": "footless_loader.exe",
+        "event_type": "image_load",
+        "api": "LoadLibrary",
+        "operation": "image_load",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-3960-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.827",
+        "source_pid": 3960,
+        "source_name": "footless_loader.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-3960-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.827",
+        "source_pid": 3960,
+        "source_name": "footless_loader.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-access-3960-904",
+      "area": "access",
+      "detector": "access",
+      "details": {
+        "source_pid": 3960,
+        "target_pid": 904,
+        "event_type": "process_access",
+        "requested_access": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_QUERY_INFORMATION",
+          "PROCESS_QUERY_LIMITED_INFORMATION",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE",
+          "SYNCHRONIZE"
+        ],
+        "matched_rights": [
+          "PROCESS_CREATE_THREAD",
+          "PROCESS_VM_OPERATION",
+          "PROCESS_VM_READ",
+          "PROCESS_VM_WRITE"
+        ],
+        "source_name": "footless_loader.exe",
+        "target_name": "footless_target.exe",
+        "timestamp": "2026-12-17 11:35:49.827",
+        "operation": "open_process"
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-api-chain-CreateRemoteThread-3960-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.992",
+        "source_pid": 3960,
+        "source_name": "footless_loader.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "thread_creation",
+        "api": "CreateRemoteThread",
+        "operation": "create_remote_thread",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-remote-thread-3960-904",
+      "area": "runtime",
+      "detector": "remote_thread",
+      "details": {
+        "timestamp": "2026-12-17 11:35:49.992",
+        "source_pid": 3960,
+        "source_name": "footless_loader.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "thread_creation",
+        "operation": "create_remote_thread",
+        "event": "remote thread creation"
+      },
+      "weight": 3
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-1148-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:35:58.343",
+        "source_pid": 1148,
+        "source_name": "VBoxService.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-1148-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:35:58.343",
+        "source_pid": 1148,
+        "source_name": "VBoxService.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-496-904",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-12-17 11:36:05.296",
+        "source_pid": 496,
+        "source_name": "svchost.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "observed"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-496-904",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-12-17 11:36:05.296",
+        "source_pid": 496,
+        "source_name": "svchost.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": {
+    "alert_id": "alert-1",
+    "verdict": "alert",
+    "score": 8,
+    "chains": [
+      "ev-api-chain-OpenProcess-3960-904",
+      "ev-source-target-3960-904",
+      "ev-access-3960-904",
+      "ev-api-chain-CreateRemoteThread-3960-904",
+      "ev-remote-thread-3960-904"
+    ],
+    "layers": [
+      "access-rights",
+      "runtime-api"
+    ],
+    "detectors": [
+      "access",
+      "api_chain",
+      "remote_thread",
+      "source_target"
+    ],
+    "summary": "correlated 5 evidence items across 2 layers"
+  },
+  "verdict": "alert",
+  "stats": {
+    "evidence_count": 23,
+    "warning_count": 0,
+    "event_count": 44,
+    "group_count": 9,
+    "layers": [
+      "access",
+      "runtime"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:1936->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 1936,
+      "target_pid": 904,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-1936-904",
+        "ev-source-target-1936-904",
+        "ev-access-1936-904"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:5084->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 5084,
+      "target_pid": 904,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-5084-904",
+        "ev-source-target-5084-904",
+        "ev-access-5084-904"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:508->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 508,
+      "target_pid": 904,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-508-904",
+        "ev-source-target-508-904",
+        "ev-access-508-904"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:proc-904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 904,
+      "target_pid": 904,
+      "verdict": "clean",
+      "score": 1,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-LoadLibrary-904-904"
+      ],
+      "evidence_count": 1,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:356->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 356,
+      "target_pid": 904,
+      "verdict": "suspicious",
+      "score": 4,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-356-904",
+        "ev-source-target-356-904",
+        "ev-access-356-904"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:proc-3960",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 3960,
+      "target_pid": 3960,
+      "verdict": "clean",
+      "score": 1,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-LoadLibrary-3960-3960"
+      ],
+      "evidence_count": 1,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:3960->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 3960,
+      "target_pid": 904,
+      "verdict": "alert",
+      "score": 8,
+      "alert": {
+        "alert_id": "alert-1",
+        "verdict": "alert",
+        "score": 8,
+        "chains": [
+          "ev-api-chain-OpenProcess-3960-904",
+          "ev-source-target-3960-904",
+          "ev-access-3960-904",
+          "ev-api-chain-CreateRemoteThread-3960-904",
+          "ev-remote-thread-3960-904"
+        ],
+        "layers": [
+          "access-rights",
+          "runtime-api"
+        ],
+        "detectors": [
+          "access",
+          "api_chain",
+          "remote_thread",
+          "source_target"
+        ],
+        "summary": "correlated 5 evidence items across 2 layers"
+      },
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-3960-904",
+        "ev-source-target-3960-904",
+        "ev-access-3960-904",
+        "ev-api-chain-CreateRemoteThread-3960-904",
+        "ev-remote-thread-3960-904"
+      ],
+      "evidence_count": 5,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:1148->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 1148,
+      "target_pid": 904,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-1148-904",
+        "ev-source-target-1148-904"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "D09-P02-vm-20261217T113546Z-4920965d:496->904",
+      "kind": "telemetry",
+      "run_id": "D09-P02-vm-20261217T113546Z-4920965d",
+      "source": "sysmon",
+      "source_pid": 496,
+      "target_pid": 904,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-496-904",
+        "ev-source-target-496-904"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pid": 1936,
+        "name": "MsMpEng.exe",
+        "role": "source"
+      },
+      {
+        "pid": 904,
+        "name": "footless_target.exe",
+        "role": "target"
+      },
+      {
+        "pid": 5084,
+        "name": "powershell.exe",
+        "role": "source"
+      },
+      {
+        "pid": 508,
+        "name": "csrss.exe",
+        "role": "source"
+      },
+      {
+        "pid": 356,
+        "name": "conhost.exe",
+        "role": "source"
+      },
+      {
+        "pid": 3960,
+        "name": "footless_loader.exe",
+        "role": "source"
+      },
+      {
+        "pid": 1148,
+        "name": "VBoxService.exe",
+        "role": "source"
+      },
+      {
+        "pid": 496,
+        "name": "svchost.exe",
+        "role": "source"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 1936,
+        "source_name": "MsMpEng.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 23
+      },
+      {
+        "source_pid": 5084,
+        "source_name": "powershell.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 2
+      },
+      {
+        "source_pid": 508,
+        "source_name": "csrss.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      },
+      {
+        "source_pid": 356,
+        "source_name": "conhost.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      },
+      {
+        "source_pid": 3960,
+        "source_name": "footless_loader.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process",
+          "create_remote_thread"
+        ],
+        "count": 2
+      },
+      {
+        "source_pid": 1148,
+        "source_name": "VBoxService.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      },
+      {
+        "source_pid": 496,
+        "source_name": "svchost.exe",
+        "target_pid": 904,
+        "target_name": "footless_target.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      }
+    ]
+  }
+}

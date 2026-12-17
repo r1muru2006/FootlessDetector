@@ -1,0 +1,195 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 2,
+    "records_parsed": 2,
+    "parse_errors": 0,
+    "event_count": 2,
+    "group_count": 2,
+    "sources": [
+      "loader"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "ok",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "datasets/telemetry/B07_disjoint_pairs.jsonl",
+        "kind": "jsonl",
+        "records_read": 2,
+        "records_parsed": 2,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-6310-6311",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 6310,
+        "source_name": "inventory_svc.exe",
+        "target_pid": 6311,
+        "target_name": "worker.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-6310-6311",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.000Z",
+        "source_pid": 6310,
+        "source_name": "inventory_svc.exe",
+        "target_pid": 6311,
+        "target_name": "worker.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-OpenProcess-6320-6321",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 6320,
+        "source_name": "backup_agent.exe",
+        "target_pid": 6321,
+        "target_name": "worker.exe",
+        "event_type": "process_access",
+        "api": "OpenProcess",
+        "operation": "open_process",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-source-target-6320-6321",
+      "area": "runtime",
+      "detector": "source_target",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 6320,
+        "source_name": "backup_agent.exe",
+        "target_pid": 6321,
+        "target_name": "worker.exe",
+        "event_type": "process_access",
+        "operation": "open_process"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": null,
+  "verdict": "clean",
+  "stats": {
+    "evidence_count": 4,
+    "warning_count": 0,
+    "event_count": 2,
+    "group_count": 2,
+    "layers": [
+      "runtime"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "B07_disjoint_pairs:6310->6311",
+      "kind": "telemetry",
+      "run_id": "B07_disjoint_pairs",
+      "source": "loader",
+      "source_pid": 6310,
+      "target_pid": 6311,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-6310-6311",
+        "ev-source-target-6310-6311"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    },
+    {
+      "group_id": "B07_disjoint_pairs:6320->6321",
+      "kind": "telemetry",
+      "run_id": "B07_disjoint_pairs",
+      "source": "loader",
+      "source_pid": 6320,
+      "target_pid": 6321,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-OpenProcess-6320-6321",
+        "ev-source-target-6320-6321"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pid": 6310,
+        "name": "inventory_svc.exe",
+        "role": "source"
+      },
+      {
+        "pid": 6311,
+        "name": "worker.exe",
+        "role": "target"
+      },
+      {
+        "pid": 6320,
+        "name": "backup_agent.exe",
+        "role": "source"
+      },
+      {
+        "pid": 6321,
+        "name": "worker.exe",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "source_pid": 6310,
+        "source_name": "inventory_svc.exe",
+        "target_pid": 6311,
+        "target_name": "worker.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      },
+      {
+        "source_pid": 6320,
+        "source_name": "backup_agent.exe",
+        "target_pid": 6321,
+        "target_name": "worker.exe",
+        "operations": [
+          "open_process"
+        ],
+        "count": 1
+      }
+    ]
+  }
+}

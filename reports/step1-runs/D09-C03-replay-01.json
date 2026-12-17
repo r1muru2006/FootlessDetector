@@ -1,0 +1,18 @@
+{
+  "evidence": [],
+  "warnings": [
+    {
+      "input": "datasets/telemetry/invalid/C03_missing_coverage.jsonl",
+      "detector": "telemetry",
+      "reason": "no recognizable events"
+    }
+  ],
+  "alert": null,
+  "verdict": "clean",
+  "stats": {
+    "evidence_count": 0,
+    "warning_count": 1,
+    "event_count": 0,
+    "layers": []
+  }
+}

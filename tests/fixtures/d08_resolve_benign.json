@@ -1,0 +1,14 @@
+{
+  "schema": "d08.resolve.v1",
+  "utc": "2026-12-17T09:30:00.010Z",
+  "run_id": "D08-B02-vm-20261217T093000Z-1a2b3c4d",
+  "scenario_id": "D08-B02",
+  "pid": 3312,
+  "tid": 3313,
+  "source": "sysmon-etw",
+  "module": "footless_marker.dll",
+  "api": "FootlessMarker",
+  "resolution": "by_name",
+  "function_address": "0x7ffb12340000",
+  "result": "success"
+}

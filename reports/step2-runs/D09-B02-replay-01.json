@@ -1,0 +1,107 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 3,
+    "records_parsed": 3,
+    "parse_errors": 0,
+    "event_count": 3,
+    "group_count": 1,
+    "sources": [
+      "loader"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "ok",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "datasets/telemetry/B02_self_dll.jsonl",
+        "kind": "jsonl",
+        "records_read": 3,
+        "records_parsed": 3,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-api-chain-LoadLibrary-3312-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.010Z",
+        "source_pid": 3312,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "image_load",
+        "api": "LoadLibrary",
+        "operation": "image_load",
+        "result": "success"
+      },
+      "weight": 1
+    },
+    {
+      "evidence_id": "ev-api-chain-allocate_memory-3312-3312",
+      "area": "runtime",
+      "detector": "api_chain",
+      "details": {
+        "timestamp": "2026-11-13T01:00:00.020Z",
+        "source_pid": 3312,
+        "source_name": "loader.exe",
+        "target_pid": 3312,
+        "target_name": "footless_target.exe",
+        "event_type": "process_memory_operation",
+        "api": "allocate_memory",
+        "operation": "allocate_memory",
+        "result": "success",
+        "memory_protection": "RW"
+      },
+      "weight": 1
+    }
+  ],
+  "warnings": [],
+  "alert": null,
+  "verdict": "clean",
+  "stats": {
+    "evidence_count": 2,
+    "warning_count": 0,
+    "event_count": 3,
+    "group_count": 1,
+    "layers": [
+      "runtime"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "B02_self_dll:proc-3312",
+      "kind": "telemetry",
+      "run_id": "B02_self_dll",
+      "source": "loader",
+      "source_pid": 3312,
+      "target_pid": 3312,
+      "verdict": "clean",
+      "score": 2,
+      "alert": null,
+      "evidence_ids": [
+        "ev-api-chain-LoadLibrary-3312-3312",
+        "ev-api-chain-allocate_memory-3312-3312"
+      ],
+      "evidence_count": 2,
+      "timestamp_ok": true
+    }
+  ],
+  "graph": {
+    "nodes": [],
+    "edges": []
+  }
+}

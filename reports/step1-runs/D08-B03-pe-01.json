@@ -1,0 +1,284 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "ev-pe-hash-loop-benign_checksum.exe",
+      "area": "static",
+      "detector": "hash_loop",
+      "details": {
+        "file": "datasets/pe/benign_checksum.exe",
+        "hash_loop_count": 1,
+        "candidates": [
+          {
+            "section": ".text",
+            "offset": "0x6bce"
+          }
+        ],
+        "hash_constants": [
+          "fnv1a_prime",
+          "fnv1a_offset"
+        ],
+        "peb_access": false
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-pe-import-gap-benign_checksum.exe",
+      "area": "static_pe",
+      "detector": "import_anomaly",
+      "details": {
+        "file": "datasets/pe/benign_checksum.exe",
+        "reason": "sensitive_api_absence",
+        "import_count": 50,
+        "runtime_api_count": 0,
+        "sensitive_imports": [],
+        "note": "IAT lacks Nt*/injection APIs while dynamic resolution indicators are present"
+      },
+      "weight": 2
+    }
+  ],
+  "warnings": [],
+  "alert": null,
+  "verdict": "suspicious",
+  "stats": {
+    "evidence_count": 2,
+    "warning_count": 0,
+    "event_count": 0,
+    "layers": [
+      "static",
+      "static_pe"
+    ]
+  },
+  "features": [
+    {
+      "file": "datasets/pe/benign_checksum.exe",
+      "file_size": 255164,
+      "is_64": true,
+      "machine": "x64",
+      "entry_point": "0x1410",
+      "image_base": "0x140000000",
+      "section_count": 19,
+      "sections": [
+        {
+          "name": ".text",
+          "virtual_address": "0x1000",
+          "virtual_size": 27752,
+          "raw_size": 28160,
+          "characteristics": "0x60000060",
+          "entropy": 6.31,
+          "executable": true,
+          "writable": false
+        },
+        {
+          "name": ".data",
+          "virtual_address": "0x8000",
+          "virtual_size": 192,
+          "raw_size": 512,
+          "characteristics": "0xc0000040",
+          "entropy": 0.882,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".rdata",
+          "virtual_address": "0x9000",
+          "virtual_size": 3520,
+          "raw_size": 3584,
+          "characteristics": "0x40000040",
+          "entropy": 4.633,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": ".pdata",
+          "virtual_address": "0xa000",
+          "virtual_size": 1140,
+          "raw_size": 1536,
+          "characteristics": "0x40000040",
+          "entropy": 3.368,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": ".xdata",
+          "virtual_address": "0xb000",
+          "virtual_size": 1308,
+          "raw_size": 1536,
+          "characteristics": "0x40000040",
+          "entropy": 4.344,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": ".bss",
+          "virtual_address": "0xc000",
+          "virtual_size": 2944,
+          "raw_size": 0,
+          "characteristics": "0xc0000080",
+          "entropy": 0.0,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".idata",
+          "virtual_address": "0xd000",
+          "virtual_size": 1832,
+          "raw_size": 2048,
+          "characteristics": "0xc0000040",
+          "entropy": 3.618,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".CRT",
+          "virtual_address": "0xe000",
+          "virtual_size": 96,
+          "raw_size": 512,
+          "characteristics": "0xc0000040",
+          "entropy": 0.259,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".tls",
+          "virtual_address": "0xf000",
+          "virtual_size": 16,
+          "raw_size": 512,
+          "characteristics": "0xc0000040",
+          "entropy": 0.0,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".reloc",
+          "virtual_address": "0x10000",
+          "virtual_size": 132,
+          "raw_size": 512,
+          "characteristics": "0x42000040",
+          "entropy": 1.466,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/4",
+          "virtual_address": "0x11000",
+          "virtual_size": 1632,
+          "raw_size": 2048,
+          "characteristics": "0x42000040",
+          "entropy": 1.531,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/19",
+          "virtual_address": "0x12000",
+          "virtual_size": 79891,
+          "raw_size": 80384,
+          "characteristics": "0x42000040",
+          "entropy": 5.818,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/31",
+          "virtual_address": "0x26000",
+          "virtual_size": 13380,
+          "raw_size": 13824,
+          "characteristics": "0x42000040",
+          "entropy": 4.784,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/45",
+          "virtual_address": "0x2a000",
+          "virtual_size": 28403,
+          "raw_size": 28672,
+          "characteristics": "0x42000040",
+          "entropy": 5.045,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/57",
+          "virtual_address": "0x31000",
+          "virtual_size": 6096,
+          "raw_size": 6144,
+          "characteristics": "0x42000040",
+          "entropy": 4.804,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/70",
+          "virtual_address": "0x33000",
+          "virtual_size": 956,
+          "raw_size": 1024,
+          "characteristics": "0x42000040",
+          "entropy": 4.681,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/81",
+          "virtual_address": "0x34000",
+          "virtual_size": 8328,
+          "raw_size": 8704,
+          "characteristics": "0x42000040",
+          "entropy": 4.727,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/97",
+          "virtual_address": "0x37000",
+          "virtual_size": 31116,
+          "raw_size": 31232,
+          "characteristics": "0x42000040",
+          "entropy": 5.843,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/113",
+          "virtual_address": "0x3f000",
+          "virtual_size": 1393,
+          "raw_size": 1536,
+          "characteristics": "0x42000040",
+          "entropy": 5.486,
+          "executable": false,
+          "writable": false
+        }
+      ],
+      "import_dlls": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "import_count": 50,
+      "sensitive_imports": [],
+      "has_sensitive_imports": false,
+      "injection_cluster": [],
+      "exports": [],
+      "rwx_sections": [],
+      "high_entropy_sections": [],
+      "overlay_size": 41148,
+      "signed": false,
+      "aslr": true,
+      "dep": true,
+      "cfg": false,
+      "peb_access_offsets": [],
+      "peb_access": false,
+      "hash_loop_candidates": [
+        {
+          "section": ".text",
+          "offset": "0x6bce"
+        }
+      ],
+      "hash_loop_count": 1,
+      "hash_constants": [
+        "fnv1a_prime",
+        "fnv1a_offset"
+      ],
+      "parse_warnings": []
+    }
+  ]
+}

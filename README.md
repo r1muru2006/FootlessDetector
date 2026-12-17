@@ -1,4 +1,4 @@
-# Footless-detector — multilayered loader detector
+# FootlessDetector — multilayered loader detector
 
 Independent detector for the D08/D09 lab. It reads **only** files and
 telemetry: PE binaries, JSON/JSONL event records, Sysmon-shaped events, or
@@ -6,7 +6,7 @@ pre-shaped evidence. It never imports loader code and never reads
 `marker.jsonl` or a run's success messages.
 
 The PoC it is measured against lives in
-[`../Footless-loader`](../Footless-loader/README.md).
+[`../FootlessLoader`](../FootlessLoader/README.md).
 
 ## 1. What it detects
 
@@ -30,22 +30,25 @@ The PoC it is measured against lives in
 ## 2. Layout
 
 ```text
-Footless-detector/
+FootlessDetector/
 ├── main.py                    CLI (routing, JSON envelope, exit codes)
 ├── detection/
 │   ├── pe.py                  dependency-free PE parser + static features
-│   ├── engine.py              format routing, event pipeline, dedupe
+│   ├── engine.py              routing, run/pair grouping, evaluation status
 │   ├── evidence.py            evidence-shape contract + weights
 │   ├── scoring.py             tiers, weights, injection-behavior correlation
-│   └── graph.py               process relation graph features
+│   ├── graph.py               process relation graph features
+│   └── timeutil.py            timestamp parsing + correlation window helpers
 ├── static/                    hash loop, dynamic resolution, import anomaly
 ├── runtime/                   api behavior, relation, memory, access, telemetry
 ├── evaluate.py                manifest evaluator (P/R/F1/FPR + latency)
-├── tools/ablation.py          layer ablation report
-├── datasets/                  manifest, PE samples, telemetry (labelled)
-├── reports/                   evaluation.json/md, ablation, stress
+├── tools/ablation.py          layer ablation report (--out/--markdown)
+├── tools/compare_runs.py      per-run output diff between steps
+├── tools/sync_samples.py      copy lab PE samples into datasets/pe
+├── datasets/                  manifest, PE samples, telemetry, invalid/, regression/
+├── reports/                   step1/step2 evaluation, ablation, per-run outputs
 ├── tests/                     stdlib unittest suite
-├── docs/                      detection and evaluation details
+├── docs/                      detection, evaluation, D08 runtime contract
 └── GUIDE.md                   original assignment spec (kept)
 ```
 
@@ -53,17 +56,18 @@ Footless-detector/
 
 ```sh
 # PE file
-python main.py ../Footless-loader/dist/footless_loader.exe
+python main.py ../FootlessLoader/dist/footless_loader.exe
 
 # Loader JSONL, Sysmon JSONL, or a JSON evidence/event batch
 python main.py datasets/telemetry/P03_stub.jsonl
 
-# Directory: aggregate all files and correlate once
+# Directory: each PE / each run_id group is scored on its own
 python main.py datasets/telemetry/
 
-# Ablation / options
+# Step-2 options: coverage metadata, correlation window, allowlist/threshold, out
 python main.py target --format auto|json|jsonl|pe|telemetry
-python main.py target --allowlist allowlist.txt --threshold 6 --out result.json
+python main.py target --window-seconds 10 --metadata metadata.json --out result.json
+python main.py target --allowlist allowlist.txt --threshold 6
 ```
 
 Exit codes: `0` clean run (any verdict), `2` bad target/usage, `1` internal
@@ -71,20 +75,30 @@ failure. Stdout is one JSON document:
 
 ```json
 {
+  "evaluation": {"version":"2","status":"evaluated|partial|not_evaluated",
+                 "reasons":["..."],"records_read":5,"records_parsed":5,"parse_errors":0,
+                 "event_count":5,"group_count":1,"sources":["loader"],
+                 "window_seconds":10.0,
+                 "coverage":{"status":"ok","required_event_classes":[8,10],
+                             "observed_event_classes":[],"sensor_status":"unknown"}},
   "evidence": [...],
   "warnings": [...],
-  "alert": {"alert_id":"alert-1","verdict":"alert","score":17,
-            "chains":["..."],"layers":["runtime-api","memory","access-rights","process-graph"],
-            "detectors":["api_chain","access","remote_thread","process_graph","injection_behavior"],
-            "summary":"correlated 11 evidence items across 4 layers"},
-  "verdict": "alert|suspicious|clean",
-  "stats": {"evidence_count":11,"warning_count":0,"event_count":12,"layers":[...]},
+  "alert": {"alert_id":"alert-1","verdict":"alert","score":17, "...": "..."},
+  "verdict": "alert|suspicious|clean|not_evaluated",
+  "stats": {"evidence_count":11,"warning_count":0,"event_count":12,
+            "group_count":1,"layers":[...],"status":"evaluated"},
+  "results": [{"group_id":"P03_stub:4210->3312","run_id":"P03_stub","source":"loader",
+               "source_pid":4210,"target_pid":3312,"verdict":"alert","score":17,
+               "alert":{...},"evidence_ids":["..."],"evidence_count":11}],
   "features": [...],   // PE only
   "graph": {...}       // telemetry only
 }
 ```
 
-Malformed input becomes a `warnings` entry; the run continues (FR10).
+Malformed input becomes a `warnings` entry; the run continues (FR10). An input
+that cannot be evaluated at all (empty file, fully unparseable JSONL, invalid
+PE, unverified Sysmon coverage) returns `verdict: not_evaluated`, `alert: null`
+and `evaluation.reasons` with the specific reason.
 
 ## 4. Pipeline
 
@@ -161,14 +175,18 @@ Operational controls:
 
 ## 7. Dataset
 
-`datasets/manifest.csv` is the **core benchmark** (22 rows):
+`datasets/manifest.csv` is the **core benchmark** (25 rows):
 
-- 6 benign telemetry scenarios (target-only, self-load, normal app, resolver
-  noise, JIT RWX, weak query);
-- 8 malicious telemetry scenarios (CRT, NtCreateThreadEx, stub, APC,
-  section, quiet, image-start, Sysmon correlation);
+- 7 benign telemetry scenarios (target-only, self-load, normal app, resolver
+  noise, JIT RWX, weak query, disjoint pairs);
+- 9 malicious telemetry scenarios (CRT, NtCreateThreadEx, stub, APC,
+  section, quiet, image-start, Sysmon correlation, alternate-identifier NT);
 - 5 malicious PE variants (baseline, seeded, module-api, quiet, seed-alt);
-- 3 benign PE controls (ordinary app, target, marker DLL).
+- 4 benign PE controls (ordinary app, checksum utility, target, marker DLL).
+
+Extra fixtures outside the manifest: `datasets/telemetry/invalid/` (input
+validation `D09-C01..C03`) and `datasets/regression/` (per-run_id scoring
+regression `D09-C04`).
 
 `datasets/stress_manifest.csv` is a separate 4-row stress set for limits
 (debugger FP, installer TN, classic Win32 injector static FN, same injector
@@ -181,30 +199,36 @@ runtime TP).
 
 ## 8. Results
 
-Core benchmark (22 rows):
+Core benchmark (25 rows, step-2 scoring flow, window 10 s, excluded 0):
 
 | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 13 | 0 | 9 | 0 | 1.000 | 1.000 | 1.000 | 0.000 |
+| 14 | 0 | 11 | 0 | 1.000 | 1.000 | 1.000 | 0.000 |
 
-Latency: p50 ≈ 0.19 ms, p95 ≈ 18 ms (PE parsing dominates; JSONL < 1 ms).
+Latency: p50 ≈ 0.24 ms, p95 ≈ 12.5 ms (PE parsing dominates; JSONL < 1 ms).
+By source: loader 15 rows (8 TP / 7 TN), pe 9 rows (5 / 4), sysmon 1 row (1 / 0).
+`datasets/telemetry/invalid/*` and `datasets/regression/*` are evaluated
+separately (C01–C03 → `not_evaluated`, C04 → no alert).
 
-Layer ablation:
+Layer ablation (step 2):
 
 | Configuration | Recall | F1 |
 |---|---:|---:|
 | full | 1.000 | 1.000 |
-| static-only | 0.385 | 0.556 |
-| runtime-only | 0.615 | 0.762 |
+| static-only | 0.357 | 0.526 |
+| runtime-only | 0.643 | 0.783 |
 | no-graph | 1.000 | 1.000 |
-| no-static-pe | 0.615 | 0.762 |
+| no-static-pe | 0.643 | 0.783 |
 
 Stress set: P=0.50, R=0.50, F1=0.50, FPR=0.50 — intentional limits.
 
-Full details: [`reports/evaluation.md`](reports/evaluation.md),
-[`reports/ablation.md`](reports/ablation.md),
-[`reports/stress_evaluation.md`](reports/stress_evaluation.md),
-[`docs/EVALUATION.md`](docs/EVALUATION.md).
+Full details: [`reports/step2-evaluation.md`](reports/step2-evaluation.md),
+[`reports/step2-ablation.md`](reports/step2-ablation.md),
+[`reports/step2-diff.md`](reports/step2-diff.md) (step 1 → step 2 output diff),
+[`reports/step1-results.csv`](reports/step1-results.csv) (step-1 handover table),
+[`docs/EVALUATION.md`](docs/EVALUATION.md). The older `reports/evaluation.*`
+and `reports/stress_evaluation.*` files are the pre-step-2 draft kept as the
+baseline.
 
 ## 9. Tests
 
@@ -214,17 +238,25 @@ python tools/sync_samples.py
 python -m unittest discover -v
 ```
 
-69 tests cover static/runtime detectors, PE parsing, telemetry adapters,
-graph features, engine routing/alerting/warnings, and metric math.
+142 tests cover static/runtime detectors, PE parsing, telemetry adapters,
+graph features, engine routing/alerting/warnings, metric math, and the step-2
+regressions (BOM, partial/corrupt inputs, coverage metadata, per-run/pair
+isolation, cross-file correlation, collector-format records, strict
+record-id dedupe, correlation window, F1/exclusion rules, CLI exit codes,
+atomic sample sync with backup preservation on failed rollback).
 
 ## 10. Reproduce
 
 ```sh
 python datasets/generate_telemetry.py
-python evaluate.py
-python tools/ablation.py
+python evaluate.py --out reports/step2-evaluation.json \
+  --markdown reports/step2-evaluation.md
+python tools/ablation.py --out reports/step2-ablation.json \
+  --markdown reports/step2-ablation.md
 python evaluate.py --manifest datasets/stress_manifest.csv \
   --out reports/stress_evaluation.json --markdown reports/stress_evaluation.md
+python tools/compare_runs.py --before reports/step1-runs \
+  --after reports/step2-runs --out reports/step2-diff.md
 python -m unittest discover
 ```
 
@@ -249,4 +281,4 @@ python -m unittest discover
 | C. Detector + features | `detection/`, `static/`, `runtime/`, this README, `docs/DETECTION.md` |
 | C. Multi-layer + FP | `detection/scoring.py`, `detection/graph.py`, `--allowlist`, stress set |
 | D. Metrics + reproduction | `evaluate.py`, `reports/`, `docs/EVALUATION.md` |
-| D. Safety/lab | `../SAFETY.md`, `../Footless-loader/docs/RUNBOOK.md` |
+| D. Safety/lab | `../SAFETY.md`, `../FootlessLoader/docs/RUNBOOK.md` |

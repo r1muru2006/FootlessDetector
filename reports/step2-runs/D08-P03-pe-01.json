@@ -1,0 +1,436 @@
+{
+  "evaluation": {
+    "version": "2",
+    "status": "evaluated",
+    "reasons": [],
+    "records_read": 1,
+    "records_parsed": 1,
+    "parse_errors": 0,
+    "event_count": 0,
+    "group_count": 1,
+    "sources": [
+      "pe"
+    ],
+    "window_seconds": 10.0,
+    "coverage": {
+      "status": "not_applicable",
+      "required_event_classes": [],
+      "observed_event_classes": [],
+      "sensor_status": "unknown",
+      "metadata": false
+    },
+    "inputs": [
+      {
+        "input": "datasets/pe/footless_loader_module_api.exe",
+        "kind": "pe",
+        "records_read": 1,
+        "records_parsed": 1,
+        "parse_errors": 0,
+        "status": "ok",
+        "reasons": []
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-pe-hash-loop-footless_loader_module_api.exe",
+      "area": "static",
+      "detector": "hash_loop",
+      "details": {
+        "file": "datasets/pe/footless_loader_module_api.exe",
+        "hash_loop_count": 5,
+        "candidates": [
+          {
+            "section": ".text",
+            "offset": "0x496"
+          },
+          {
+            "section": ".text",
+            "offset": "0x4d6"
+          },
+          {
+            "section": ".text",
+            "offset": "0x51e"
+          },
+          {
+            "section": ".text",
+            "offset": "0x62e"
+          },
+          {
+            "section": ".text",
+            "offset": "0x6ae"
+          }
+        ],
+        "hash_constants": [
+          "fnv1a_prime",
+          "fnv1a_offset",
+          "lab_seed_mix"
+        ],
+        "peb_access": true
+      },
+      "weight": 2
+    },
+    {
+      "evidence_id": "ev-pe-dynamic-resolve-footless_loader_module_api.exe",
+      "area": "static",
+      "detector": "dynamic_resolve",
+      "details": {
+        "file": "datasets/pe/footless_loader_module_api.exe",
+        "module": "peb+export_table",
+        "peb_access": true,
+        "export_traversal": true,
+        "name_iteration": true,
+        "hash_compare": true,
+        "indirect_call": true,
+        "evidence": [
+          "peb_module_walk",
+          "hash_comparison",
+          "hash_constants",
+          "sensitive_api_gap"
+        ],
+        "peb_access_offsets": [
+          "0x83a"
+        ]
+      },
+      "weight": 3
+    },
+    {
+      "evidence_id": "ev-pe-import-gap-footless_loader_module_api.exe",
+      "area": "static_pe",
+      "detector": "import_anomaly",
+      "details": {
+        "file": "datasets/pe/footless_loader_module_api.exe",
+        "reason": "sensitive_api_absence",
+        "import_count": 67,
+        "runtime_api_count": 0,
+        "sensitive_imports": [],
+        "note": "IAT lacks Nt*/injection APIs while dynamic resolution indicators are present"
+      },
+      "weight": 2
+    }
+  ],
+  "warnings": [],
+  "alert": {
+    "alert_id": "alert-1",
+    "verdict": "alert",
+    "score": 7,
+    "chains": [
+      "ev-pe-hash-loop-footless_loader_module_api.exe",
+      "ev-pe-dynamic-resolve-footless_loader_module_api.exe",
+      "ev-pe-import-gap-footless_loader_module_api.exe"
+    ],
+    "layers": [
+      "static-code",
+      "static-pe"
+    ],
+    "detectors": [
+      "dynamic_resolve",
+      "hash_loop",
+      "import_anomaly"
+    ],
+    "summary": "correlated 3 evidence items across 2 layers"
+  },
+  "verdict": "alert",
+  "stats": {
+    "evidence_count": 3,
+    "warning_count": 0,
+    "event_count": 0,
+    "group_count": 1,
+    "layers": [
+      "static",
+      "static_pe"
+    ],
+    "status": "evaluated"
+  },
+  "results": [
+    {
+      "group_id": "pe:datasets/pe/footless_loader_module_api.exe",
+      "kind": "pe",
+      "run_id": null,
+      "source": "static",
+      "source_pid": null,
+      "target_pid": null,
+      "verdict": "alert",
+      "score": 7,
+      "alert": {
+        "alert_id": "alert-1",
+        "verdict": "alert",
+        "score": 7,
+        "chains": [
+          "ev-pe-hash-loop-footless_loader_module_api.exe",
+          "ev-pe-dynamic-resolve-footless_loader_module_api.exe",
+          "ev-pe-import-gap-footless_loader_module_api.exe"
+        ],
+        "layers": [
+          "static-code",
+          "static-pe"
+        ],
+        "detectors": [
+          "dynamic_resolve",
+          "hash_loop",
+          "import_anomaly"
+        ],
+        "summary": "correlated 3 evidence items across 2 layers"
+      },
+      "evidence_ids": [
+        "ev-pe-hash-loop-footless_loader_module_api.exe",
+        "ev-pe-dynamic-resolve-footless_loader_module_api.exe",
+        "ev-pe-import-gap-footless_loader_module_api.exe"
+      ],
+      "evidence_count": 3,
+      "timestamp_ok": true
+    }
+  ],
+  "features": [
+    {
+      "file": "datasets/pe/footless_loader_module_api.exe",
+      "file_size": 385804,
+      "is_64": true,
+      "machine": "x64",
+      "entry_point": "0x1410",
+      "image_base": "0x140000000",
+      "section_count": 19,
+      "sections": [
+        {
+          "name": ".text",
+          "virtual_address": "0x1000",
+          "virtual_size": 43672,
+          "raw_size": 44032,
+          "characteristics": "0x60000060",
+          "entropy": 6.249,
+          "executable": true,
+          "writable": false
+        },
+        {
+          "name": ".data",
+          "virtual_address": "0xc000",
+          "virtual_size": 192,
+          "raw_size": 512,
+          "characteristics": "0xc0000040",
+          "entropy": 0.878,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".rdata",
+          "virtual_address": "0xd000",
+          "virtual_size": 9824,
+          "raw_size": 10240,
+          "characteristics": "0x40000040",
+          "entropy": 5.422,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": ".pdata",
+          "virtual_address": "0x10000",
+          "virtual_size": 1584,
+          "raw_size": 2048,
+          "characteristics": "0x40000040",
+          "entropy": 3.832,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": ".xdata",
+          "virtual_address": "0x11000",
+          "virtual_size": 1812,
+          "raw_size": 2048,
+          "characteristics": "0x40000040",
+          "entropy": 4.432,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": ".bss",
+          "virtual_address": "0x12000",
+          "virtual_size": 3552,
+          "raw_size": 0,
+          "characteristics": "0xc0000080",
+          "entropy": 0.0,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".idata",
+          "virtual_address": "0x13000",
+          "virtual_size": 2464,
+          "raw_size": 2560,
+          "characteristics": "0xc0000040",
+          "entropy": 4.259,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".CRT",
+          "virtual_address": "0x14000",
+          "virtual_size": 96,
+          "raw_size": 512,
+          "characteristics": "0xc0000040",
+          "entropy": 0.28,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".tls",
+          "virtual_address": "0x15000",
+          "virtual_size": 16,
+          "raw_size": 512,
+          "characteristics": "0xc0000040",
+          "entropy": 0.0,
+          "executable": false,
+          "writable": true
+        },
+        {
+          "name": ".reloc",
+          "virtual_address": "0x16000",
+          "virtual_size": 172,
+          "raw_size": 512,
+          "characteristics": "0x42000040",
+          "entropy": 1.937,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/4",
+          "virtual_address": "0x17000",
+          "virtual_size": 1920,
+          "raw_size": 2048,
+          "characteristics": "0x42000040",
+          "entropy": 1.87,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/19",
+          "virtual_address": "0x18000",
+          "virtual_size": 136847,
+          "raw_size": 137216,
+          "characteristics": "0x42000040",
+          "entropy": 5.848,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/31",
+          "virtual_address": "0x3a000",
+          "virtual_size": 18946,
+          "raw_size": 19456,
+          "characteristics": "0x42000040",
+          "entropy": 4.821,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/45",
+          "virtual_address": "0x3f000",
+          "virtual_size": 40849,
+          "raw_size": 40960,
+          "characteristics": "0x42000040",
+          "entropy": 5.09,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/57",
+          "virtual_address": "0x49000",
+          "virtual_size": 8888,
+          "raw_size": 9216,
+          "characteristics": "0x42000040",
+          "entropy": 4.735,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/70",
+          "virtual_address": "0x4c000",
+          "virtual_size": 2130,
+          "raw_size": 2560,
+          "characteristics": "0x42000040",
+          "entropy": 4.656,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/81",
+          "virtual_address": "0x4d000",
+          "virtual_size": 10406,
+          "raw_size": 10752,
+          "characteristics": "0x42000040",
+          "entropy": 4.796,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/97",
+          "virtual_address": "0x50000",
+          "virtual_size": 46449,
+          "raw_size": 46592,
+          "characteristics": "0x42000040",
+          "entropy": 5.782,
+          "executable": false,
+          "writable": false
+        },
+        {
+          "name": "/113",
+          "virtual_address": "0x5c000",
+          "virtual_size": 2556,
+          "raw_size": 2560,
+          "characteristics": "0x42000040",
+          "entropy": 6.002,
+          "executable": false,
+          "writable": false
+        }
+      ],
+      "import_dlls": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ],
+      "import_count": 67,
+      "sensitive_imports": [],
+      "has_sensitive_imports": false,
+      "injection_cluster": [],
+      "exports": [],
+      "rwx_sections": [],
+      "high_entropy_sections": [],
+      "overlay_size": 49932,
+      "signed": false,
+      "aslr": true,
+      "dep": true,
+      "cfg": false,
+      "peb_access_offsets": [
+        "0x83a"
+      ],
+      "peb_access": true,
+      "hash_loop_candidates": [
+        {
+          "section": ".text",
+          "offset": "0x496"
+        },
+        {
+          "section": ".text",
+          "offset": "0x4d6"
+        },
+        {
+          "section": ".text",
+          "offset": "0x51e"
+        },
+        {
+          "section": ".text",
+          "offset": "0x62e"
+        },
+        {
+          "section": ".text",
+          "offset": "0x6ae"
+        }
+      ],
+      "hash_loop_count": 5,
+      "hash_constants": [
+        "fnv1a_prime",
+        "fnv1a_offset",
+        "lab_seed_mix"
+      ],
+      "parse_warnings": []
+    }
+  ]
+}

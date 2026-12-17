@@ -1,0 +1,2038 @@
+{
+  "generated_utc": "2026-12-17T12:21:04Z",
+  "manifest": "datasets/step4-manifests/stress.csv",
+  "manifest_sha256": "2975a8cf86666fd4ce9a984df01593ecb35fd852ef10c3abc30a11ff4ccb85e6",
+  "threshold": 6,
+  "detector_version": {
+    "commit": "46c104d",
+    "working_tree": "dirty"
+  },
+  "window_seconds": 10.0,
+  "include_partial": false,
+  "configurations": {
+    "full": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.507,
+        "latency_ms_p95": 12.413,
+        "latency_ms_max": 12.413
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.507,
+          "latency_ms_p95": 0.661,
+          "latency_ms_max": 0.661
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 12.413,
+          "latency_ms_p95": 12.413,
+          "latency_ms_max": 12.413
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.507,
+          "latency_ms_p95": 0.661,
+          "latency_ms_max": 0.661
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 12.413,
+          "latency_ms_p95": 12.413,
+          "latency_ms_max": 12.413
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.507,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-5200-6201",
+            "ev-source-target-5200-6201",
+            "ev-access-5200-6201",
+            "ev-api-chain-allocate_memory-5200-6201",
+            "ev-api-chain-write_memory-5200-6201",
+            "ev-api-chain-protect_memory-5200-6201",
+            "ev-rx-anomaly-0x2a0000",
+            "ev-api-chain-CreateRemoteThread-5200-6201",
+            "ev-remote-thread-5200-6201",
+            "ev-graph-5200-6201",
+            "ev-injection-5200-6201"
+          ]
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.164,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-7000-7001",
+            "ev-source-target-7000-7001",
+            "ev-api-chain-LoadLibrary-7000-7000"
+          ]
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [],
+          "evidence_count": 1,
+          "detectors": [
+            "sensitive_import_cluster"
+          ],
+          "layers": [
+            "static_pe"
+          ],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 12.413,
+          "evidence_ids": [
+            "ev-pe-import-cluster-NT230_injector.exe"
+          ]
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.661,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-8000-8001",
+            "ev-source-target-8000-8001",
+            "ev-access-8000-8001",
+            "ev-api-chain-allocate_memory-8000-8001",
+            "ev-api-chain-write_memory-8000-8001",
+            "ev-api-chain-protect_memory-8000-8001",
+            "ev-rx-anomaly-0x3b0000",
+            "ev-api-chain-NtCreateThreadEx-8000-8001",
+            "ev-remote-thread-8000-8001",
+            "ev-graph-8000-8001",
+            "ev-injection-8000-8001"
+          ]
+        }
+      ]
+    },
+    "static-only": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.657,
+        "latency_ms_p95": 15.272,
+        "latency_ms_max": 15.272
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.657,
+          "latency_ms_p95": 0.986,
+          "latency_ms_max": 0.986
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 15.272,
+          "latency_ms_p95": 15.272,
+          "latency_ms_max": 15.272
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 2,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.657,
+          "latency_ms_p95": 0.986,
+          "latency_ms_max": 0.986
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 15.272,
+          "latency_ms_p95": 15.272,
+          "latency_ms_max": 15.272
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.298,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.657,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [],
+          "evidence_count": 1,
+          "detectors": [
+            "sensitive_import_cluster"
+          ],
+          "layers": [
+            "static_pe"
+          ],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 15.272,
+          "evidence_ids": [
+            "ev-pe-import-cluster-NT230_injector.exe"
+          ]
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.986,
+          "evidence_ids": []
+        }
+      ]
+    },
+    "runtime-only": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.36,
+        "latency_ms_p95": 11.306,
+        "latency_ms_max": 11.306
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.36,
+          "latency_ms_p95": 0.493,
+          "latency_ms_max": 0.493
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 11.306,
+          "latency_ms_p95": 11.306,
+          "latency_ms_max": 11.306
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.36,
+          "latency_ms_p95": 0.493,
+          "latency_ms_max": 0.493
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 11.306,
+          "latency_ms_p95": 11.306,
+          "latency_ms_max": 11.306
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.36,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-5200-6201",
+            "ev-source-target-5200-6201",
+            "ev-access-5200-6201",
+            "ev-api-chain-allocate_memory-5200-6201",
+            "ev-api-chain-write_memory-5200-6201",
+            "ev-api-chain-protect_memory-5200-6201",
+            "ev-rx-anomaly-0x2a0000",
+            "ev-api-chain-CreateRemoteThread-5200-6201",
+            "ev-remote-thread-5200-6201",
+            "ev-graph-5200-6201",
+            "ev-injection-5200-6201"
+          ]
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.135,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-7000-7001",
+            "ev-source-target-7000-7001",
+            "ev-api-chain-LoadLibrary-7000-7000"
+          ]
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 11.306,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.493,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-8000-8001",
+            "ev-source-target-8000-8001",
+            "ev-access-8000-8001",
+            "ev-api-chain-allocate_memory-8000-8001",
+            "ev-api-chain-write_memory-8000-8001",
+            "ev-api-chain-protect_memory-8000-8001",
+            "ev-rx-anomaly-0x3b0000",
+            "ev-api-chain-NtCreateThreadEx-8000-8001",
+            "ev-remote-thread-8000-8001",
+            "ev-graph-8000-8001",
+            "ev-injection-8000-8001"
+          ]
+        }
+      ]
+    },
+    "no-graph": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.318,
+        "latency_ms_p95": 10.723,
+        "latency_ms_max": 10.723
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.318,
+          "latency_ms_p95": 0.401,
+          "latency_ms_max": 0.401
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 10.723,
+          "latency_ms_p95": 10.723,
+          "latency_ms_max": 10.723
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.318,
+          "latency_ms_p95": 0.401,
+          "latency_ms_max": 0.401
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 10.723,
+          "latency_ms_p95": 10.723,
+          "latency_ms_max": 10.723
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.318,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-5200-6201",
+            "ev-source-target-5200-6201",
+            "ev-access-5200-6201",
+            "ev-api-chain-allocate_memory-5200-6201",
+            "ev-api-chain-write_memory-5200-6201",
+            "ev-api-chain-protect_memory-5200-6201",
+            "ev-rx-anomaly-0x2a0000",
+            "ev-api-chain-CreateRemoteThread-5200-6201",
+            "ev-remote-thread-5200-6201",
+            "ev-injection-5200-6201"
+          ]
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.143,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-7000-7001",
+            "ev-source-target-7000-7001",
+            "ev-api-chain-LoadLibrary-7000-7000"
+          ]
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [],
+          "evidence_count": 1,
+          "detectors": [
+            "sensitive_import_cluster"
+          ],
+          "layers": [
+            "static_pe"
+          ],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 10.723,
+          "evidence_ids": [
+            "ev-pe-import-cluster-NT230_injector.exe"
+          ]
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.401,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-8000-8001",
+            "ev-source-target-8000-8001",
+            "ev-access-8000-8001",
+            "ev-api-chain-allocate_memory-8000-8001",
+            "ev-api-chain-write_memory-8000-8001",
+            "ev-api-chain-protect_memory-8000-8001",
+            "ev-rx-anomaly-0x3b0000",
+            "ev-api-chain-NtCreateThreadEx-8000-8001",
+            "ev-remote-thread-8000-8001",
+            "ev-injection-8000-8001"
+          ]
+        }
+      ]
+    },
+    "no-static-pe": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.262,
+        "latency_ms_p95": 11.365,
+        "latency_ms_max": 11.365
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.262,
+          "latency_ms_p95": 0.394,
+          "latency_ms_max": 0.394
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 11.365,
+          "latency_ms_p95": 11.365,
+          "latency_ms_max": 11.365
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.262,
+          "latency_ms_p95": 0.394,
+          "latency_ms_max": 0.394
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 11.365,
+          "latency_ms_p95": 11.365,
+          "latency_ms_max": 11.365
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.262,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-5200-6201",
+            "ev-source-target-5200-6201",
+            "ev-access-5200-6201",
+            "ev-api-chain-allocate_memory-5200-6201",
+            "ev-api-chain-write_memory-5200-6201",
+            "ev-api-chain-protect_memory-5200-6201",
+            "ev-rx-anomaly-0x2a0000",
+            "ev-api-chain-CreateRemoteThread-5200-6201",
+            "ev-remote-thread-5200-6201",
+            "ev-graph-5200-6201",
+            "ev-injection-5200-6201"
+          ]
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.126,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-7000-7001",
+            "ev-source-target-7000-7001",
+            "ev-api-chain-LoadLibrary-7000-7000"
+          ]
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 11.365,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 17,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 11,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "rx_anomaly",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.394,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-8000-8001",
+            "ev-source-target-8000-8001",
+            "ev-access-8000-8001",
+            "ev-api-chain-allocate_memory-8000-8001",
+            "ev-api-chain-write_memory-8000-8001",
+            "ev-api-chain-protect_memory-8000-8001",
+            "ev-rx-anomaly-0x3b0000",
+            "ev-api-chain-NtCreateThreadEx-8000-8001",
+            "ev-remote-thread-8000-8001",
+            "ev-graph-8000-8001",
+            "ev-injection-8000-8001"
+          ]
+        }
+      ]
+    },
+    "no-memory": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.288,
+        "latency_ms_p95": 12.873,
+        "latency_ms_max": 12.873
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.288,
+          "latency_ms_p95": 0.902,
+          "latency_ms_max": 0.902
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 12.873,
+          "latency_ms_p95": 12.873,
+          "latency_ms_max": 12.873
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.288,
+          "latency_ms_p95": 0.902,
+          "latency_ms_max": 0.902
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 12.873,
+          "latency_ms_p95": 12.873,
+          "latency_ms_max": 12.873
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.288,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-5200-6201",
+            "ev-source-target-5200-6201",
+            "ev-access-5200-6201",
+            "ev-api-chain-allocate_memory-5200-6201",
+            "ev-api-chain-write_memory-5200-6201",
+            "ev-api-chain-protect_memory-5200-6201",
+            "ev-api-chain-CreateRemoteThread-5200-6201",
+            "ev-remote-thread-5200-6201",
+            "ev-graph-5200-6201",
+            "ev-injection-5200-6201"
+          ]
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "api_chain",
+            "source_target"
+          ],
+          "layers": [
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.135,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-7000-7001",
+            "ev-source-target-7000-7001",
+            "ev-api-chain-LoadLibrary-7000-7000"
+          ]
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [],
+          "evidence_count": 1,
+          "detectors": [
+            "sensitive_import_cluster"
+          ],
+          "layers": [
+            "static_pe"
+          ],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 12.873,
+          "evidence_ids": [
+            "ev-pe-import-cluster-NT230_injector.exe"
+          ]
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 15,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 10,
+          "detectors": [
+            "access",
+            "api_chain",
+            "injection_behavior",
+            "process_graph",
+            "remote_thread",
+            "source_target"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "runtime"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.902,
+          "evidence_ids": [
+            "ev-api-chain-OpenProcess-8000-8001",
+            "ev-source-target-8000-8001",
+            "ev-access-8000-8001",
+            "ev-api-chain-allocate_memory-8000-8001",
+            "ev-api-chain-write_memory-8000-8001",
+            "ev-api-chain-protect_memory-8000-8001",
+            "ev-api-chain-NtCreateThreadEx-8000-8001",
+            "ev-remote-thread-8000-8001",
+            "ev-graph-8000-8001",
+            "ev-injection-8000-8001"
+          ]
+        }
+      ]
+    },
+    "no-runtime-api": {
+      "metrics": {
+        "total": 4,
+        "evaluated": 4,
+        "excluded": 0,
+        "evaluated_fraction": 1.0,
+        "tp": 1,
+        "fp": 1,
+        "tn": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "fpr": 0.5,
+        "accuracy": 0.5,
+        "excluded_by_reason": {},
+        "latency_ms_p50": 0.323,
+        "latency_ms_p95": 10.6,
+        "latency_ms_max": 10.6
+      },
+      "by_format": {
+        "jsonl": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.323,
+          "latency_ms_p95": 0.503,
+          "latency_ms_max": 0.503
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 10.6,
+          "latency_ms_p95": 10.6,
+          "latency_ms_max": 10.6
+        }
+      },
+      "by_source": {
+        "loader": {
+          "total": 3,
+          "evaluated": 3,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "fpr": 0.5,
+          "accuracy": 0.6666666666666666,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 0.323,
+          "latency_ms_p95": 0.503,
+          "latency_ms_max": 0.503
+        },
+        "pe": {
+          "total": 1,
+          "evaluated": 1,
+          "excluded": 0,
+          "evaluated_fraction": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fpr": null,
+          "accuracy": 0.0,
+          "excluded_by_reason": {},
+          "latency_ms_p50": 10.6,
+          "latency_ms_p95": 10.6,
+          "latency_ms_max": 10.6
+        }
+      },
+      "results": [
+        {
+          "scenario_id": "X01_debugger_like",
+          "run_id": "X01_debugger_like",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X01_debugger_like.jsonl",
+          "technique": "authorized-debugger",
+          "expected_marker": "",
+          "controlled_change": "debugger performs the same open/write/thread chain as the PoC",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 6,
+          "run_ids": [
+            "X01_debugger_like"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "access",
+            "process_graph",
+            "rx_anomaly"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.323,
+          "evidence_ids": [
+            "ev-access-5200-6201",
+            "ev-rx-anomaly-0x2a0000",
+            "ev-graph-5200-6201"
+          ]
+        },
+        {
+          "scenario_id": "X02_benign_installer",
+          "run_id": "X02_benign_installer",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "benign",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X02_benign_installer.jsonl",
+          "technique": "installer",
+          "expected_marker": "",
+          "controlled_change": "weak query and same-process image load",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": false,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 0,
+          "run_ids": [
+            "X02_benign_installer"
+          ],
+          "evidence_count": 0,
+          "detectors": [],
+          "layers": [],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 2,
+          "warnings": 0,
+          "latency_ms": 0.13,
+          "evidence_ids": []
+        },
+        {
+          "scenario_id": "X03_injectionlab_injector",
+          "run_id": "",
+          "source_kind": "pe_artifact",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "pe",
+          "path": "datasets/pe/NT230_injector.exe",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "statically imported Win32 injection APIs with no hash resolver",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": false,
+          "observed_verdict": "no_alert",
+          "verdict": "clean",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 2,
+          "run_ids": [],
+          "evidence_count": 1,
+          "detectors": [
+            "sensitive_import_cluster"
+          ],
+          "layers": [
+            "static_pe"
+          ],
+          "sources": [
+            "pe"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 10.6,
+          "evidence_ids": [
+            "ev-pe-import-cluster-NT230_injector.exe"
+          ]
+        },
+        {
+          "scenario_id": "X04_injectionlab_runtime",
+          "run_id": "X04_injectionlab_runtime",
+          "source_kind": "synthetic_replay",
+          "topic": "stress",
+          "label": "malicious",
+          "format": "jsonl",
+          "path": "datasets/telemetry/X04_injectionlab_runtime.jsonl",
+          "technique": "classic-win32-injector",
+          "expected_marker": "",
+          "controlled_change": "same injector observed through runtime telemetry",
+          "metadata": "",
+          "excluded": false,
+          "exclusion_reason": "",
+          "label_positive": true,
+          "predicted_alert": true,
+          "observed_verdict": "alert",
+          "verdict": "alert",
+          "evaluation_status": "evaluated",
+          "reasons": [],
+          "score": 6,
+          "run_ids": [
+            "X04_injectionlab_runtime"
+          ],
+          "evidence_count": 3,
+          "detectors": [
+            "access",
+            "process_graph",
+            "rx_anomaly"
+          ],
+          "layers": [
+            "access",
+            "graph",
+            "memory"
+          ],
+          "sources": [
+            "loader"
+          ],
+          "group_count": 1,
+          "warnings": 0,
+          "latency_ms": 0.503,
+          "evidence_ids": [
+            "ev-access-8000-8001",
+            "ev-rx-anomaly-0x3b0000",
+            "ev-graph-8000-8001"
+          ]
+        }
+      ]
+    }
+  }
+}

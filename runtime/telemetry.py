@@ -122,6 +122,18 @@ def is_loader_event(event: Any) -> bool:
     return isinstance(event, dict) and _looks_loader(event)
 
 
+def is_sysmon_event(event: Any) -> bool:
+    return isinstance(event, dict) and _looks_sysmon(event)
+
+
+def sysmon_event_id(event: Any) -> Optional[int]:
+    """Extract the Sysmon EventID from a raw collector or Sysmon record."""
+    if not isinstance(event, dict):
+        return None
+    data = _sysmon_data(event)
+    return _int(data.get("EventID"))
+
+
 def _looks_loader(event: Dict[str, Any]) -> bool:
     if not isinstance(event.get("event"), str):
         return False
@@ -273,6 +285,13 @@ def normalize_loader_events(events: Iterable[Dict[str, Any]]) -> List[Dict[str, 
         def merged(extra: Dict[str, Any]) -> Dict[str, Any]:
             item = dict(context)
             item.update(extra)
+            # A record may carry its own source/target ids (for example the
+            # same-process memory events of the benign controls); prefer
+            # those over the carried context so grouping keeps the pair.
+            for key in ("source_pid", "target_pid"):
+                value = _int(raw.get(key))
+                if value is not None:
+                    item[key] = value
             item["timestamp"] = extra.get("timestamp") or _event_time(raw)
             item["source"] = "loader"
             return item
